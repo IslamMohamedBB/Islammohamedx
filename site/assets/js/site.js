@@ -314,7 +314,7 @@
   doc.addEventListener("click", function (e) {
     var b = e.target.closest("[data-shot]");
     if (!b) return;
-    var file = b.getAttribute("data-shot"), src = "/assets/proof/" + file + ".webp";
+    var file = b.getAttribute("data-shot"), src = "/assets/proof/" + file + ".w.webp";
     var thumb = doc.querySelector('.shot[data-shot="' + file + '"] img');
     var cap = thumb ? thumb.alt : "";
     track("view_proof", { shot: file });
