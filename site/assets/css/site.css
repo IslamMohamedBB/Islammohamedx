@@ -816,3 +816,21 @@ h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
 .legal-cta{margin-top:40px}
 .legal-date{margin-top:18px;font-size:14px !important;color:var(--faint) !important}
 .ftr-bottom a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* ============================================================ holiday season (on 9 Dec 2026 → off 10 Jan 2027, switched by site.js) */
+html.xmas{--bar:36px;scroll-padding-top:calc(var(--hdr) + var(--bar) + 16px)}
+html.xmas body{padding-top:var(--bar)}
+html.xmas .hdr{top:var(--bar)}
+@media (max-width:980px){html.xmas .nav{inset:calc(var(--hdr) + var(--bar)) 0 auto 0}}
+.xmas-bar{position:fixed;inset:0 0 auto 0;z-index:55;height:var(--bar);display:flex;align-items:center;overflow:hidden;background:#b3202b;color:#fff;text-decoration:none;font:700 13px/1 var(--f-body);letter-spacing:.04em}
+[lang="ar"] .xmas-bar{font-size:14px;letter-spacing:0}
+.xmas-track{flex:none;display:flex;gap:46px;padding-inline-end:46px;white-space:nowrap;animation:mq 38s linear infinite}
+[dir="rtl"] .xmas-track{animation-name:mq-rtl}
+.xmas-track span::after{content:"";display:inline-block;width:5px;height:5px;margin-inline-start:46px;border-radius:50%;background:#fff;vertical-align:middle;opacity:.8}
+.xmas-bar:hover .xmas-track{animation-play-state:paused}
+.xmas-snow{position:fixed;inset:0;z-index:58;pointer-events:none}
+.xmas-hat{position:absolute;z-index:3;top:-14px;inset-inline-end:-8px;width:46px;height:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform:rotate(14deg)}
+[dir="rtl"] .xmas-hat{transform:rotate(-14deg) scaleX(-1)}
+.combo .xmas-hat{width:58px;top:-22px;inset-inline-end:-12px}
+.combo,.site,.papp,.sys,.case{position:relative}
+@media (prefers-reduced-motion:reduce){.xmas-track{animation:none}}

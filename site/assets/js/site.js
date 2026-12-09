@@ -226,6 +226,44 @@
   doc.addEventListener("contextmenu", function (e) { if (e.target && e.target.tagName === "IMG") e.preventDefault(); });
   doc.addEventListener("dragstart", function (e) { if (e.target && e.target.tagName === "IMG") e.preventDefault(); });
 
+  /* holiday season: red bar, snow and santa hats — on until 10 Jan 2027 (Cairo time), then switches itself off */
+  (function () {
+    var now = Date.now(), end = Date.parse("2027-01-10T00:00:00+02:00");
+    if (now >= end || /[?&]noxmas\b/.test(location.search)) return;
+    root.classList.add("xmas");
+    var msgs = isAr
+      ? ["كل سنة وانتم طيبين من CTRL Solutions", "بتخطط لـ 2027؟ ابدأ مشروعك دلوقتي", "إعلانات، محتوى، فيديو ومتاجر في مكان واحد", "كلمنا على واتساب"]
+      : ["Happy holidays from CTRL Solutions", "Planning 2027? Start your project now", "Ads, content, video and stores in one place", "Chat with us on WhatsApp"];
+    var bar = doc.createElement("a");
+    bar.className = "xmas-bar"; var wl = doc.querySelector('a[href*="wa.me/"]'); bar.href = wl ? wl.href : "https://wa.me/islammohamedx"; bar.target = "_blank"; bar.rel = "noopener";
+    bar.setAttribute("data-ev", "click_whatsapp"); bar.setAttribute("data-label", "holiday-bar");
+    var row = msgs.concat(msgs).map(function (m) { return "<span>" + m + "</span>"; }).join("");
+    bar.innerHTML = '<div class="xmas-track">' + row + '</div><div class="xmas-track" aria-hidden="true">' + row + "</div>";
+    doc.body.insertBefore(bar, doc.body.firstChild);
+
+    var hat = '<svg class="xmas-hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 38C14 18 30 4 50 8c6 1 9 6 8 12-1 5-5 6-8 4-5-4-14-3-20 4-5 6-7 12-7 14z" fill="#d42a35"/><path d="M50 8c6 1 9 6 8 12" fill="none" stroke="#a51d27" stroke-width="2"/><rect x="2" y="36" width="34" height="11" rx="5.5" fill="#fff"/><circle cx="55" cy="25" r="6.5" fill="#fff"/></svg>';
+    [].slice.call(doc.querySelectorAll(".combo, .site, .papp, .sys")).forEach(function (el) { el.insertAdjacentHTML("beforeend", hat); });
+
+    if (reduce) return;
+    var c = doc.createElement("canvas"); c.className = "xmas-snow"; c.setAttribute("aria-hidden", "true"); doc.body.appendChild(c);
+    var ctx = c.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
+    function size() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener("resize", size);
+    var n = W < 700 ? 45 : 90;
+    for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, s: 0.35 + Math.random() * 0.9, d: Math.random() * 6.28, o: 0.35 + Math.random() * 0.5 });
+    var last = 0;
+    (function tick(t) {
+      requestAnimationFrame(tick);
+      if (doc.hidden || t - last < 30) return; last = t;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i]; f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.4;
+        if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "rgba(255,255,255," + f.o + ")"; ctx.fill();
+      }
+    })(0);
+  })();
+
   /* contact form */
   var form = doc.getElementById("brief");
   if (form) {
