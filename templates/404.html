@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="phero" aria-labelledby="h1">
+  <div class="wrap">
+    <h1 id="h1">الصفحة دي مش موجودة</h1>
+    <p class="lead">ممكن اللينك اتغير. ارجع للصفحة الرئيسية وشوف الباقات، أو كلمنا على واتساب على طول.</p>
+    <div class="acts">
+      <a class="btn btn-wa" href="{{ wa(page.wa_msg) }}" data-pkg="404">{{ wa_icon }}<span>كلمنا على واتساب</span></a>
+      <a class="btn btn-ghost" href="/">الصفحة الرئيسية</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

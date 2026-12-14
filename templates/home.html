@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block main %}
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">إعلانات ممولة لنشاطك من 5,000 جنيه في الأسبوع</h1>
+      <p class="lead">إحنا CTRL Solutions، شركة إعلانات ممولة في مصر. بنصمم إعلانك ونشغّله على فيسبوك وإنستجرام وتيك توك وجوجل. المبلغ اللي بتدفعه شامل الإعلان والإدارة والتصميم البسيط، ونسبتنا ثابتة: 20% من اللي بيتصرف على الإعلان.</p>
+      <div class="acts">
+        <a class="btn btn-wa" href="{{ wa(page.wa_msg) }}" data-pkg="hero">{{ wa_icon }}<span>كلمنا على واتساب</span></a>
+        <a class="btn btn-ghost" href="#packages">شوف الباقات</a>
+      </div>
+      <ul class="chips" aria-label="المنصات">
+        <li>فيسبوك</li><li>إنستجرام</li><li>تيك توك</li><li>جوجل ويوتيوب</li>
+      </ul>
+    </div>
+    <div class="rcpt" data-receipt>
+      <div class="rcpt-head"><h2>حساب الأسبوع</h2><small>اختار الباقة</small></div>
+      <div class="tabs" role="tablist" aria-label="الباقات">
+        {% for t in tiers %}<button type="button" role="tab" data-total="{{ t.total }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}">{{ "{:,}".format(t.total) }}</button>{% endfor %}
+      </div>
+      <div class="rrow"><span>ميزانية الإعلان<small>بتتصرف على المنصة نفسها</small></span><b data-ad>{{ "{:,}".format(tiers[0].ad) }}ج</b></div>
+      <div class="rrow"><span>أتعابنا<small>20% من صرف الإعلان</small></span><b data-fee>{{ "{:,}".format(tiers[0].fee) }}ج</b></div>
+      <div class="rrow"><span>تصميم بسيط للإعلان<small>بوست أو ستوري</small></span><b>داخل الباقة</b></div>
+      <div class="rtotal"><span>الإجمالي في الأسبوع</span><span class="tag" data-sum>{{ "{:,}".format(tiers[0].total) }}ج</span></div>
+      <p class="rnote">تدفعلنا بفودافون كاش أو إنستاباي أو تحويل وإحنا نشحن الإعلان، أو تشحن بكارتك على حسابك الإعلاني.</p>
+      <a class="btn btn-wa" data-go data-pkg="{{ tiers[0].total }}" href="{{ wa('أهلاً CTRL Solutions 👋 عايز باقة الـ 5,000 جنيه في الأسبوع. نشاطي: ') }}">{{ wa_icon }}<span>ابدأ باقة الـ 5,000</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="goals-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="goals-h">عايز الإعلان يجيبلك إيه؟</h2>
+      <p>قبل ما نصرف جنيه بنتفق على الهدف، لأن كل هدف ليه إعداد مختلف على المنصة.</p>
+    </div>
+    <div class="goals">
+      {% for g in goals %}
+      <div class="goal">
+        <div class="ico" aria-hidden="true">{{ g.icon }}</div>
+        <div>
+          <h3>{{ g.t }}</h3>
+          <p>{{ g.d }}</p>
+          <a href="{{ g.href }}">{{ g.link }}</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-mist" aria-labelledby="plat-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="plat-h">بنشغّل إعلانك على أنهي منصة؟</h2>
+    </div>
+    <div class="plats">
+      {% for p in plats %}
+      <a class="plat" href="{{ p.href }}"><strong>{{ p.t }}</strong><span>{{ p.d }}</span><em>إعلان {{ p.short }} بالتفصيل</em></a>
+      {% endfor %}
+    </div>
+    <p class="hint">مش عارف تختار؟ قولنا نشاطك ونرشحلك المنصة اللي تناسبه. في الباقة الصغيرة بننصح بمنصة واحدة عشان الميزانية ما تتفرقش. شوف كمان <a href="/industries/">إعلانات حسب نوع نشاطك</a> و<a href="/page-promotion/">تمويل صفحة فيسبوك وإنستجرام وتيك توك</a>.</p>
+  </div>
+</section>
+
+{{ parts.packages(tiers, includes, wa, wa_icon, check_icon) }}
+
+<section class="sec sec-mist" aria-labelledby="steps-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="steps-h">هنبدأ إزاي؟</h2></div>
+    <ol class="steps">
+      {% for s in steps %}<li><h3>{{ s.t }}</h3><p>{{ s.d }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="proof-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="proof-h">نتايج من حسابات إعلانية بنديرها</h2>
+      <p>صور من مدير الإعلانات لحملات شغالين عليها. أسماء البراندات والحملات متخبية احترامًا لعملائنا.</p>
+    </div>
+    <div class="proofs">
+      {% for p in proofs %}{{ parts.proof(p) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-mist" aria-labelledby="brands-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="brands-h">براندات اشتغلنا معاها</h2></div>
+    <ul class="logos">
+      {% for b in brands %}<li><img src="/assets/img/brands/{{ b.file }}" width="160" height="160" alt="لوجو {{ b.name }}" loading="lazy" decoding="async"></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="work-h">من شغلنا</h2>
+      <p>إطلاق متاجر، مواقع، حملات، وإنتاج فيديو.</p>
+    </div>
+    <ul class="strip">
+      {% for w in work %}<li><figure><img src="/assets/img/work/{{ w.file }}" width="720" height="960" alt="{{ w.cap }}" loading="lazy" decoding="async"><figcaption>{{ w.cap }}</figcaption></figure></li>{% endfor %}
+    </ul>
+    <p class="more"><a href="/work/">كل الأعمال</a></p>
+  </div>
+</section>
+
+<section class="sec sec-mist" aria-labelledby="dev-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="dev-h">محتاج ويب سايت أو أبليكيشن؟</h2>
+      <p>بنعمل مواقع ومتاجر إلكترونية وأبليكيشنات، ونربطها بالإعلانات عشان تعرف كل جنيه جاب إيه. سعرها مختلف عن باقات الإعلانات، وبيتحدد حسب اللي محتاجه.</p>
+      <div class="acts">
+        <a class="btn btn-wa" href="{{ wa('أهلاً CTRL Solutions 👋 عايز عرض سعر لويب سايت / أبليكيشن. نشاطي: ') }}" data-pkg="dev">{{ wa_icon }}<span>اطلب عرض سعر</span></a>
+        <a class="btn btn-line" href="/websites-apps/">شوف المواقع والأبليكيشنات</a>
+      </div>
+    </div>
+    <ul class="apps">
+      {% for a in apps %}<li><figure><img src="/assets/img/apps/{{ a.file }}" width="440" height="900" alt="أبليكيشن {{ a.name }}" loading="lazy" decoding="async"><figcaption>{{ a.name }}</figcaption></figure></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="about-h">
+  <div class="wrap founder">
+    <img src="/assets/img/islam-mohamed.webp" width="360" height="360" alt="إسلام محمد عبد العزيز، مؤسس CTRL Solutions" loading="lazy" decoding="async">
+    <div>
+      <h2 id="about-h">إسلام محمد عبد العزيز</h2>
+      <p class="role">مؤسس CTRL Solutions ومديرها التنفيذي</p>
+      <p>CTRL Solutions شركة مصرية للتسويق والإعلانات. بنشتغل في الإعلانات الممولة على ميتا وتيك توك وجوجل، وفي المحتوى والفيديو، وفي المواقع والأبليكيشنات.</p>
+      <a href="https://ctrlsolutions-eg.com/ar/">اعرف أكتر عن الشركة</a>
+    </div>
+  </div>
+</section>
+
+{{ parts.faq(faqs) }}
+{{ parts.leadform("ابعتلنا ونبدأ", "اكتب بيانات نشاطك، وقولنا عايز رسايل ولا مبيعات ولا انتشار، ونقترح عليك الباقة والمنصة المناسبة.") }}
+{% endblock %}

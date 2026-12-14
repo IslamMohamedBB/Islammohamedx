@@ -1,0 +1,110 @@
+{% macro packages(tiers, includes, wa, wa_icon, check_icon, heading=True, mist=False) %}
+<section class="sec{% if mist %} sec-mist{% endif %}" id="packages" aria-labelledby="pk-h">
+  <div class="wrap">
+    {% if heading %}
+    <div class="sec-head">
+      <h2 id="pk-h">الباقات</h2>
+      <p>الباقة بالأسبوع، والمبلغ شامل الإعلان والإدارة والتصميم البسيط. نسبتنا ثابتة 20% من صرف الإعلان مهما كبرت الميزانية.</p>
+    </div>
+    {% else %}
+    <h2 id="pk-h" class="sec-head">باقات الإعلانات الممولة</h2>
+    {% endif %}
+    <div class="pks">
+      {% for t in tiers %}
+      <article class="pk">
+        <h3>{{ t.name }}</h3>
+        <p class="price">{{ "{:,}".format(t.total) }}ج <small>في الأسبوع</small></p>
+        <dl>
+          <div><dt>بيتصرف على الإعلان</dt><dd>{{ "{:,}".format(t.ad) }}ج</dd></div>
+          <div><dt>أتعابنا (20% من الصرف)</dt><dd>{{ "{:,}".format(t.fee) }}ج</dd></div>
+          <div><dt>تصميم بسيط للإعلان</dt><dd>داخل الباقة</dd></div>
+        </dl>
+        <a class="btn btn-wa" href="{{ wa('أهلاً CTRL Solutions 👋 عايز ' ~ t.name ~ ' (' ~ '{:,}'.format(t.total) ~ ' جنيه في الأسبوع). نشاطي: ') }}" data-pkg="{{ t.total }}">{{ wa_icon }}<span>اطلب {{ t.name }}</span></a>
+      </article>
+      {% endfor %}
+    </div>
+    <ul class="incl">
+      {% for i in includes %}<li>{{ check_icon }}<span>{{ i }}</span></li>{% endfor %}
+    </ul>
+    <div class="pay">
+      <div><b>تدفعلنا وإحنا نشحن الإعلان</b><p>بفودافون كاش أو إنستاباي أو تحويل بنكي. يعني مش محتاج فيزا دولار.</p></div>
+      <div><b>أو تشحن بكارتك على حسابك</b><p>فلوس الإعلان تتدفع من كارتك على حسابك الإعلاني، وتدفعلنا أتعابنا بس.</p></div>
+    </div>
+    <p class="more"><a href="/prices/">إزاي بنحسب الأسعار</a><a href="{{ wa('أهلاً CTRL Solutions 👋 عايز ميزانية إعلان أكبر من 20,000 جنيه في الأسبوع. نشاطي: ') }}" data-pkg="custom">ميزانية أكبر من 20,000؟ كلمنا</a></p>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro faq(items, title="أسئلة بتتسأل كتير") %}
+<section class="sec" aria-labelledby="faq-h">
+  <div class="wrap"><div class="faq">
+    <h2 id="faq-h">{{ title }}</h2>
+    {% for q in items %}
+    <details{% if loop.first %} open{% endif %}>
+      <summary>{{ q.q }}</summary>
+      <div>{{ q.a }}</div>
+    </details>
+    {% endfor %}
+  </div></div>
+</section>
+{% endmacro %}
+
+{% macro proof(p, lazy=True) %}
+<figure class="proof">
+  <img src="/assets/img/proof/{{ p.file }}" width="{{ p.w }}" height="{{ p.h }}" alt="{{ p.alt }}"{% if lazy %} loading="lazy" decoding="async"{% endif %}>
+  <figcaption>{{ p.cap }}</figcaption>
+</figure>
+{% endmacro %}
+
+{% macro cta(wa, wa_icon, title, text, msg) %}
+<section class="cta" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div>
+      <h2 id="cta-h">{{ title }}</h2>
+      <p>{{ text }}</p>
+    </div>
+    <a class="btn btn-wa" href="{{ wa(msg) }}" data-pkg="cta">{{ wa_icon }}<span>كلمنا على واتساب</span></a>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro related(items) %}
+<section class="sec sec-mist" aria-labelledby="rel-h">
+  <div class="wrap">
+    <h2 id="rel-h" class="sec-head">صفحات ممكن تفيدك</h2>
+    <ul class="rel">
+      {% for r in items %}<li><a href="{{ r.href }}">{{ r.t }}<span>{{ r.d }}</span></a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro leadform(title, text, goal="") %}
+<section class="lead" id="contact" aria-labelledby="lead-h">
+  <div class="wrap lead-grid">
+    <div>
+      <h2 id="lead-h">{{ title }}</h2>
+      <p>{{ text }}</p>
+      <p class="lead-note">لما تدوس إرسال، الواتساب هيفتح برسالة فيها بياناتك جاهزة، وإنت تبعتها بس.</p>
+    </div>
+    <form class="lform" data-lead novalidate>
+      <label>اسم البراند أو النشاط<input name="brand" required autocomplete="organization" placeholder="مثلاً: محل الأمل للملابس"></label>
+      <label>لينك الصفحة<input name="page" type="url" inputmode="url" placeholder="لينك فيسبوك أو إنستجرام أو تيك توك أو الموقع"></label>
+      <label>رقم التواصل<input name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
+      <div class="lrow">
+        <label>الباقة<select name="pkg">
+          <option value="">لسه مش عارف</option>
+          <option value="5,000">5,000ج في الأسبوع</option>
+          <option value="10,000">10,000ج في الأسبوع</option>
+          <option value="20,000">20,000ج في الأسبوع</option>
+        </select></label>
+        <label>عايز إيه؟<select name="goal">
+          {% for g in ["رسايل على الواتساب", "مبيعات على الموقع", "الفيديو ينتشر", "ويب سايت أو أبليكيشن", "لسه مش عارف"] %}<option{% if g == goal %} selected{% endif %}>{{ g }}</option>{% endfor %}
+        </select></label>
+      </div>
+      <p class="lerr" role="alert" hidden></p>
+      <button class="btn btn-wa" type="submit">{{ wa_icon }}<span>ابعت على واتساب</span></button>
+    </form>
+  </div>
+</section>
+{% endmacro %}
