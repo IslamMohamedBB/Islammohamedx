@@ -158,7 +158,7 @@ def main():
 
     # 404
     page = {"title": "الصفحة مش موجودة | CTRL Solutions", "desc": "الصفحة اللي بتدوّر عليها مش موجودة.",
-            "url": C.BASE + "/404.html", "wa_msg": C.DEFAULT_MSG,
+            "url": C.BASE + "/404.html", "wa_msg": C.DEFAULT_MSG, "contact": "/#contact",
             "jsonld": json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": "404"}, ensure_ascii=False)}
     html = env.get_template("404.html").render(page=page, **g)
     html = html.replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex">')

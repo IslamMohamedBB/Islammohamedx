@@ -40,7 +40,7 @@
       <a href="/prices/">الأسعار</a>
       <a href="/work/">أعمالنا</a>
       <a href="/websites-apps/">مواقع وأبليكيشن</a>
-      <a href="#contact">تواصل</a>
+      <a href="{{ page.contact or '#contact' }}">تواصل</a>
     </nav>
     <a class="btn btn-wa btn-sm" href="{{ wa(page.wa_msg) }}" data-pkg="header">{{ wa_icon }}<span>واتساب</span></a>
   </div>

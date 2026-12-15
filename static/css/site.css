@@ -10,7 +10,7 @@
   --sky:#DCE3FF;
   --mist:#EEF2FD;
   --sun:#FFC93C;
-  --wa:#0E8B43;
+  --wa:#0C8340;
   --wa-d:#0A7136;
   --line:#D6DDF5;
   --paper:#fff;
@@ -259,10 +259,11 @@ p{margin:0 0 1em}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* lead form */
-.lead{background:var(--ink);color:#fff;padding:60px 0}
+.leadsec{background:var(--ink);color:#fff;padding:60px 0}
 .lead-grid{display:grid;gap:28px;align-items:start}
 @media(min-width:900px){.lead-grid{grid-template-columns:.9fr 1.1fr;gap:56px}}
-.lead p{color:var(--sky)}
+.leadsec p{color:var(--sky)}
+.leadsec .lerr{color:#C62828}
 .lead-note{font-size:.9rem}
 .lform{background:#fff;color:var(--ink);border-radius:var(--r-l);padding:22px;display:grid;gap:14px}
 .lform label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
