@@ -7,7 +7,7 @@ for r,_,fs in os.walk(new):
         p=os.path.relpath(os.path.join(r,f),new); q=os.path.join(prev,p)
         if not os.path.exists(q) or not filecmp.cmp(os.path.join(new,p),q,shallow=False): ch.append(p)
 # assets first, then pages, sitemap last
-ch.sort(key=lambda p:(p.endswith(".html"), p=="sitemap.xml", p))
+ch.sort(key=lambda p:(p=="sitemap.xml", p.endswith(".html"), p))
 print(len(ch),"changed:",*ch,sep="\n  ")
 if dry: sys.exit()
 c=json.load(open(creds)); url=c["url"].rstrip("/")
