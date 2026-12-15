@@ -130,7 +130,7 @@ def jsonld_page(p, url, lm):
                   "inLanguage": "ar-EG", "mainEntityOfPage": {"@id": url + "#webpage"},
                   "image": C.BASE + "/assets/img/og-e3lan.jpg",
                   "author": {"@id": ORG["@id"]}, "publisher": {"@id": ORG["@id"]},
-                  "datePublished": lm["first"], "dateModified": lm["date"]})
+                  "datePublished": lm["first"] + "T09:00:00+02:00", "dateModified": lm["date"] + "T09:00:00+02:00"})
     if p.get("faqs"):
         g.append(faq_ld(url, p["faqs"]))
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, separators=(",", ":"))
