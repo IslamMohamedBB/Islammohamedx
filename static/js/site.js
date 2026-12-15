@@ -84,6 +84,9 @@
         "الباقة: " + (pkg ? pkg + " جنيه في الأسبوع" : "لسه مش عارف"),
         "عايز: " + f.goal.value
       ];
+      /* tells us which page brought the lead */
+      var src = f.getAttribute("data-src");
+      if (src) lines.push("شفت صفحة: " + src);
       track(pkg || "form", "form");
       var url = WA + encodeURIComponent(lines.join("\n"));
       var w = window.open(url, "_blank");

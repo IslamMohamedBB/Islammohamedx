@@ -4,8 +4,8 @@
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
     <div>
-      <h1 id="h1">إعلانات ممولة لنشاطك من 5,000 جنيه في الأسبوع</h1>
-      <p class="lead">إحنا CTRL Solutions، شركة إعلانات ممولة في مصر. بنصمم إعلانك ونشغّله على فيسبوك وإنستجرام وتيك توك وجوجل. المبلغ اللي بتدفعه شامل الإعلان والإدارة والتصميم البسيط، ونسبتنا ثابتة: 20% من اللي بيتصرف على الإعلان.</p>
+      <h1 id="h1">شركة إعلانات ممولة في مصر من 5,000 جنيه في الأسبوع</h1>
+      <p class="lead">إحنا CTRL Solutions. بنصمم إعلانك ونشغّله على فيسبوك وإنستجرام وتيك توك وجوجل، بباقات أسبوعية شاملة الإعلان والإدارة والتصميم البسيط. ونسبتنا ثابتة: 20% من اللي بيتصرف على الإعلان.</p>
       <div class="acts">
         <a class="btn btn-wa" href="{{ wa(page.wa_msg) }}" data-pkg="hero">{{ wa_icon }}<span>كلمنا على واتساب</span></a>
         <a class="btn btn-ghost" href="#packages">شوف الباقات</a>
@@ -103,7 +103,7 @@
       <p>إطلاق متاجر، مواقع، حملات، وإنتاج فيديو.</p>
     </div>
     <ul class="strip">
-      {% for w in work %}<li><figure><img src="/assets/img/work/{{ w.file }}" width="720" height="960" alt="{{ w.cap }}" loading="lazy" decoding="async"><figcaption>{{ w.cap }}</figcaption></figure></li>{% endfor %}
+      {% for w in work %}<li><figure><img src="/assets/img/work/{{ w.file }}" width="720" height="960" alt="{{ w.alt }}" loading="lazy" decoding="async"><figcaption>{{ w.cap }}</figcaption></figure></li>{% endfor %}
     </ul>
     <p class="more"><a href="/work/">كل الأعمال</a></p>
   </div>
@@ -120,7 +120,7 @@
       </div>
     </div>
     <ul class="apps">
-      {% for a in apps %}<li><figure><img src="/assets/img/apps/{{ a.file }}" width="440" height="900" alt="أبليكيشن {{ a.name }}" loading="lazy" decoding="async"><figcaption>{{ a.name }}</figcaption></figure></li>{% endfor %}
+      {% for a in apps %}<li><figure><img src="/assets/img/apps/{{ a.file }}" width="440" height="900" alt="{{ a.alt }}" loading="lazy" decoding="async"><figcaption>{{ a.name }}</figcaption></figure></li>{% endfor %}
     </ul>
   </div>
 </section>
@@ -137,6 +137,20 @@
   </div>
 </section>
 
+<section class="sec sec-mist" aria-labelledby="ask-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="ask-h">إزاي تختار شركة إعلانات ممولة؟</h2>
+      <p>اسأل أي شركة الأسئلة دي قبل ما تدفع، وقارن الإجابات. ودي إجاباتنا إحنا.</p>
+    </div>
+    <dl class="ask">
+      {% for a in ask %}<div><dt>{{ a.q }}</dt><dd>{{ a.a }}</dd></div>{% endfor %}
+    </dl>
+    <p class="hint">وأي حد يضمنلك عدد مبيعات قبل ما يعرف منتجك وسعرك، اسأله هيضمنه إزاي.</p>
+  </div>
+</section>
+
 {{ parts.faq(faqs) }}
+{{ parts.related(guides, "اقرا دول قبل ما تعمل إعلان") }}
 {{ parts.leadform("ابعتلنا ونبدأ", "اكتب بيانات نشاطك، وقولنا عايز رسايل ولا مبيعات ولا انتشار، ونقترح عليك الباقة والمنصة المناسبة.") }}
 {% endblock %}

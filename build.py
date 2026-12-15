@@ -76,6 +76,24 @@ def strip_tags(s):
     return re.sub(r"<[^>]+>", "", s).strip()
 
 
+STATE = os.path.join(ROOT, "lastmod.json")
+MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def lastmod(state, slug, content):
+    """Date of the last real content change of a page (kept in lastmod.json, committed with the source)."""
+    h = hashlib.sha256(json.dumps(content, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+    cur = state.get(slug)
+    if not cur or cur["hash"] != h:
+        state[slug] = {"hash": h, "date": TODAY, "first": (cur or {}).get("first", TODAY)}
+    return state[slug]
+
+
+def date_ar(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
+
+
 def faq_ld(url, faqs):
     return {"@type": "FAQPage", "@id": url + "#faq",
             "mainEntity": [{"@type": "Question", "name": q["q"],
@@ -97,7 +115,7 @@ def jsonld_home(url):
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, separators=(",", ":"))
 
 
-def jsonld_page(p, url):
+def jsonld_page(p, url, lm):
     g = [{"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": p["title"], "inLanguage": "ar-EG",
           "isPartOf": {"@id": C.BASE + "/#website"}, "publisher": {"@id": ORG["@id"]}},
          {"@type": "BreadcrumbList", "itemListElement": [
@@ -107,6 +125,12 @@ def jsonld_page(p, url):
           "areaServed": {"@type": "Country", "name": "مصر"}, "url": url}]
     if p.get("show_packages") or p["slug"] == "prices":
         g[-1]["hasOfferCatalog"] = offers()
+    if p.get("article"):
+        g.append({"@type": "Article", "@id": url + "#article", "headline": p["h1"], "description": p["desc"],
+                  "inLanguage": "ar-EG", "mainEntityOfPage": {"@id": url + "#webpage"},
+                  "image": C.BASE + "/assets/img/og-e3lan.jpg",
+                  "author": {"@id": ORG["@id"]}, "publisher": {"@id": ORG["@id"]},
+                  "datePublished": lm["first"], "dateModified": lm["date"]})
     if p.get("faqs"):
         g.append(faq_ld(url, p["faqs"]))
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, separators=(",", ":"))
@@ -130,31 +154,37 @@ def main():
     g = dict(base=C.BASE, year=YEAR, css=css, js=js, og=og, logo=logo, wa=wa, default_msg=C.DEFAULT_MSG,
              wa_icon=Markup(C.ICON["wa"]), check_icon=Markup(C.ICON["check"]), tiers=C.TIERS, includes=C.INCLUDES)
 
+    state = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else {}
     urls = []
-    # home
+    # home (part of its copy lives in the template)
     page = dict(C.HOME)
     page["url"] = C.BASE + "/"
+    home_tpl = open(os.path.join(ROOT, "templates", "home.html"), encoding="utf-8").read()
+    lm = lastmod(state, "", [C.HOME, C.GOALS, C.PLATS, C.STEPS, C.ASK, C.TIERS, home_tpl])
     page["jsonld"] = jsonld_home(page["url"])
     faqs = [{"q": q["q"], "a": Markup(q["a"])} for q in C.HOME["faqs"]]
     html = env.get_template("home.html").render(page=page, goals=C.GOALS, plats=C.PLATS, steps=C.STEPS,
                                                  proofs=[C.PROOFS[k] for k in C.PROOF_ORDER], brands=C.BRANDS,
+                                                 ask=C.ASK, guides=[C.REL[k] for k in C.HOME_GUIDES],
                                                  work=C.WORK, apps=C.APPS, faqs=faqs, **g)
     open(os.path.join(DIST, "index.html"), "w", encoding="utf-8").write(html)
-    urls.append((page["url"], "1.0"))
+    urls.append((page["url"], "1.0", lm["date"]))
 
     for p in C.PAGES:
         page = dict(p)
         page["url"] = f"{C.BASE}/{p['slug']}/"
-        page["jsonld"] = jsonld_page(p, page["url"])
+        lm = lastmod(state, p["slug"], p)
+        page["jsonld"] = jsonld_page(p, page["url"], lm)
+        page["updated"] = date_ar(lm["date"])
         page["faqs"] = [{"q": q["q"], "a": Markup(q["a"])} for q in p.get("faqs", [])]
         page["related"] = [C.REL[k] for k in p["related"]]
         page["body"] = Markup(p["body"])
         page.setdefault("after", "")
-        html = env.get_template("page.html").render(page=page, **g)
+        html = env.get_template("page.html").render(page=page, trust=C.TRUST, **g)
         d = os.path.join(DIST, p["slug"])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html)
-        urls.append((page["url"], "0.8"))
+        urls.append((page["url"], "0.8", lm["date"]))
 
     # 404
     page = {"title": "الصفحة مش موجودة | CTRL Solutions", "desc": "الصفحة اللي بتدوّر عليها مش موجودة.",
@@ -167,12 +197,17 @@ def main():
 
     # sitemap + robots + htaccess
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u, pr in urls:
-        sm.append(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>")
+    for u, pr, d in urls:
+        sm.append(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>")
     sm.append("</urlset>")
     open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
     open(os.path.join(DIST, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {C.BASE}/sitemap.xml\n")
     shutil.copy2(os.path.join(ROOT, "static", "htaccess"), os.path.join(DIST, ".htaccess"))
+    # IndexNow (Bing and others): public key file, see tools/indexnow.py
+    key = open(os.path.join(ROOT, "static", "indexnow.key"), encoding="utf-8").read().strip()
+    open(os.path.join(DIST, key + ".txt"), "w", encoding="utf-8").write(key)
+    live = {""} | {p["slug"] for p in C.PAGES}
+    json.dump({k: v for k, v in state.items() if k in live}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
     print("built", len(urls), "pages;", css, js)
 
 

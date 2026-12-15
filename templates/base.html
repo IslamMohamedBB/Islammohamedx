@@ -25,9 +25,12 @@
 <link rel="preload" href="/assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/{{ css }}">
 <script type="application/ld+json">{{ page.jsonld }}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E9BB37T159"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E9BB37T159');</script>
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','3745542455604817');fbq('track','PageView');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E9BB37T159');
+!function(f,n){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
+fbq('init','3745542455604817');fbq('track','PageView');
+!function(w,d){var on=0;function go(){if(on)return;on=1;['https://www.googletagmanager.com/gtag/js?id=G-E9BB37T159','https://connect.facebook.net/en_US/fbevents.js'].forEach(function(u){var s=d.createElement('script');s.async=!0;s.src=u;d.head.appendChild(s)})}
+function soon(){w.requestIdleCallback?w.requestIdleCallback(go,{timeout:1500}):setTimeout(go,300)}
+d.readyState==='complete'?soon():w.addEventListener('load',soon);['pointerdown','keydown'].forEach(function(e){w.addEventListener(e,go,{once:!0,passive:!0})})}(window,document);</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3745542455604817&ev=PageView&noscript=1" alt=""></noscript>
 </head>
 <body>
@@ -45,6 +48,15 @@
     <a class="btn btn-wa btn-sm" href="{{ wa(page.wa_msg) }}" data-pkg="header">{{ wa_icon }}<span>واتساب</span></a>
   </div>
 </header>
+<nav class="mnav" aria-label="أقسام الموقع">
+  <a href="/prices/">الأسعار</a>
+  <a href="/facebook-instagram-ads/">فيسبوك وإنستجرام</a>
+  <a href="/tiktok-ads/">تيك توك</a>
+  <a href="/google-ads/">جوجل</a>
+  <a href="/pay-without-visa/">الدفع من غير فيزا</a>
+  <a href="/industries/">حسب نشاطك</a>
+  <a href="/work/">أعمالنا</a>
+</nav>
 <main id="main">
 {% block main %}{% endblock %}
 </main>
@@ -72,6 +84,8 @@
       <ul>
         <li><a href="/prices/">أسعار الإعلانات الممولة</a></li>
         <li><a href="/pay-without-visa/">الدفع من غير فيزا</a></li>
+        <li><a href="/how-to-make-ad/">طريقة عمل إعلان ممول</a></li>
+        <li><a href="/media-buyer/">ميديا باير في مصر</a></li>
         <li><a href="/industries/">إعلانات حسب نشاطك</a></li>
         <li><a href="/work/">سابقة الأعمال</a></li>
         <li><a href="/websites-apps/">مواقع وأبليكيشنات</a></li>

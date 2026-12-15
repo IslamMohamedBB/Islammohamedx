@@ -9,6 +9,7 @@
     </ol>
     <h1 id="h1">{{ page.h1 }}</h1>
     <p class="lead">{{ page.lead }}</p>
+    {% if page.article %}<p class="upd">آخر تحديث: {{ page.updated }}</p>{% endif %}
     <div class="acts">
       <a class="btn btn-wa" href="{{ wa(page.wa_msg) }}" data-pkg="page-hero">{{ wa_icon }}<span>كلمنا على واتساب</span></a>
       {% if page.slug != 'prices' %}<a class="btn btn-ghost" href="/prices/">الأسعار والباقات</a>{% else %}<a class="btn btn-ghost" href="#packages">الباقات</a>{% endif %}
@@ -24,6 +25,7 @@
 
 {% if page.show_packages %}{{ parts.packages(tiers, includes, wa, wa_icon, check_icon, heading=False, mist=True) }}{% endif %}
 {% if page.after %}<section class="sec"><div class="wrap">{{ page.after }}</div></section>{% endif %}
+{% if page.slug != 'work' %}{{ parts.trust(trust) }}{% endif %}
 {% if page.faqs %}{{ parts.faq(page.faqs) }}{% endif %}
 {{ parts.related(page.related) }}
 {{ parts.leadform(page.cta_t, page.cta_d, page.goal or '') }}

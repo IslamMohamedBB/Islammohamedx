@@ -3,7 +3,7 @@
   <div class="wrap">
     {% if heading %}
     <div class="sec-head">
-      <h2 id="pk-h">الباقات</h2>
+      <h2 id="pk-h">باقات الإعلانات الممولة</h2>
       <p>الباقة بالأسبوع، والمبلغ شامل الإعلان والإدارة والتصميم البسيط. نسبتنا ثابتة 20% من صرف الإعلان مهما كبرت الميزانية.</p>
     </div>
     {% else %}
@@ -68,10 +68,22 @@
 </section>
 {% endmacro %}
 
-{% macro related(items) %}
+{% macro trust(brands) %}
+<section class="sec sec-tight" aria-labelledby="tr-h">
+  <div class="wrap">
+    <h2 id="tr-h">براندات اشتغلنا معاها</h2>
+    <ul class="logos">
+      {% for b in brands %}<li><img src="/assets/img/brands/{{ b.file }}" width="160" height="160" alt="لوجو {{ b.name }}" loading="lazy" decoding="async"></li>{% endfor %}
+    </ul>
+    <p class="more"><a href="/work/">شوف سابقة الأعمال والنتايج</a></p>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro related(items, title="صفحات ممكن تفيدك") %}
 <section class="sec sec-mist" aria-labelledby="rel-h">
   <div class="wrap">
-    <h2 id="rel-h" class="sec-head">صفحات ممكن تفيدك</h2>
+    <h2 id="rel-h" class="sec-head">{{ title }}</h2>
     <ul class="rel">
       {% for r in items %}<li><a href="{{ r.href }}">{{ r.t }}<span>{{ r.d }}</span></a></li>{% endfor %}
     </ul>
@@ -87,7 +99,7 @@
       <p>{{ text }}</p>
       <p class="lead-note">لما تدوس إرسال، الواتساب هيفتح برسالة فيها بياناتك جاهزة، وإنت تبعتها بس.</p>
     </div>
-    <form class="lform" data-lead novalidate>
+    <form class="lform" data-lead data-src="{{ page.crumb or 'الصفحة الرئيسية' }}" novalidate>
       <label>اسم البراند أو النشاط<input name="brand" required autocomplete="organization" placeholder="مثلاً: محل الأمل للملابس"></label>
       <label>لينك الصفحة<input name="page" type="url" inputmode="url" placeholder="لينك فيسبوك أو إنستجرام أو تيك توك أو الموقع"></label>
       <label>رقم التواصل<input name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
