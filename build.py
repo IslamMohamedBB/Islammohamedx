@@ -89,6 +89,12 @@ def lastmod(state, slug, content):
     return state[slug]
 
 
+def share_image(slug):
+    """Share image of a page (tools/og.py makes them); the site one when the page has none."""
+    f = f"og-{slug}.jpg"
+    return f if os.path.exists(os.path.join(ROOT, "build_og", f)) else "og-e3lan.jpg"
+
+
 def date_ar(iso):
     y, m, d = iso.split("-")
     return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
@@ -128,7 +134,7 @@ def jsonld_page(p, url, lm):
     if p.get("article"):
         g.append({"@type": "Article", "@id": url + "#article", "headline": p["h1"], "description": p["desc"],
                   "inLanguage": "ar-EG", "mainEntityOfPage": {"@id": url + "#webpage"},
-                  "image": C.BASE + "/assets/img/og-e3lan.jpg",
+                  "image": C.BASE + "/assets/img/" + share_image(p["slug"]),
                   "author": {"@id": ORG["@id"]}, "publisher": {"@id": ORG["@id"]},
                   "datePublished": lm["first"] + "T09:00:00+02:00", "dateModified": lm["date"] + "T09:00:00+02:00"})
     if p.get("faqs"):
@@ -144,8 +150,9 @@ def main():
     css = hashed("static/css/site.css", "assets/css", "site", "css")
     js = hashed("static/js/site.js", "assets/js", "site", "js")
     og = "og-e3lan.jpg"
-    if os.path.exists(os.path.join(ROOT, "build_og", og)):
-        shutil.copy2(os.path.join(ROOT, "build_og", og), os.path.join(DIST, "assets", "img", og))
+    for f in sorted(os.listdir(os.path.join(ROOT, "build_og"))):
+        if f.endswith(".jpg"):
+            shutil.copy2(os.path.join(ROOT, "build_og", f), os.path.join(DIST, "assets", "img", f))
 
     env = Environment(loader=FileSystemLoader(os.path.join(ROOT, "templates")), autoescape=False,
                       trim_blocks=True, lstrip_blocks=True)
@@ -173,6 +180,7 @@ def main():
     for p in C.PAGES:
         page = dict(p)
         page["url"] = f"{C.BASE}/{p['slug']}/"
+        page["og"] = share_image(p["slug"])
         lm = lastmod(state, p["slug"], p)
         page["jsonld"] = jsonld_page(p, page["url"], lm)
         page["updated"] = date_ar(lm["date"])

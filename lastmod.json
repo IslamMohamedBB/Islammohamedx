@@ -1,68 +1,88 @@
 {
  "": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "78507d60102b66eb"
+  "hash": "0c3084b856eb72fc"
+ },
+ "ad-account-restricted": {
+  "date": "2026-12-16",
+  "first": "2026-12-16",
+  "hash": "d944d1a62da0c8f5"
+ },
+ "ad-copy-examples": {
+  "date": "2026-12-16",
+  "first": "2026-12-16",
+  "hash": "8484767ca7d3ac84"
  },
  "facebook-instagram-ads": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "9cc098cd64824812"
+  "hash": "6c7592454195edc0"
  },
  "google-ads": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "de6a07333c7cc5f6"
+  "hash": "81be195674ee3eb2"
  },
  "how-to-make-ad": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "81d8a9de3f854efb"
+  "hash": "3003261413f8aeea"
  },
  "industries": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "209a27d3538ae158"
+  "hash": "510bd3d0538b1ec8"
  },
  "media-buyer": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "8a18e015c3dbc229"
+  "hash": "137b60afe2c9b3b4"
  },
  "messages-ads": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "eb70f9c44a735bc3"
+  "hash": "1d5a327287274cbd"
+ },
+ "packages": {
+  "date": "2026-12-16",
+  "first": "2026-12-16",
+  "hash": "9c0ea4bd570f4fd0"
  },
  "page-promotion": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "f76977d6f99c673d"
+  "hash": "e047d6b376086589"
  },
  "pay-without-visa": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "0c781831c8c489d6"
+  "hash": "52b2e2bfbf50ddc9"
  },
  "prices": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "935d332b00a3eb5f"
+  "hash": "2c9dcb60337a6227"
  },
  "tiktok-ads": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "b26e3d7619660964"
+  "hash": "b4973a98580f36d0"
+ },
+ "tiktok-promote": {
+  "date": "2026-12-16",
+  "first": "2026-12-16",
+  "hash": "b3502ee99e5390e1"
  },
  "video-promotion": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "525d43dd7ab37394"
+  "hash": "ec4fa957d53c582a"
  },
  "website-sales-ads": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "first": "2026-12-15",
-  "hash": "565bc7fee156d3f1"
+  "hash": "6372c439ca52860a"
  },
  "websites-apps": {
   "date": "2026-12-15",
@@ -73,5 +93,10 @@
   "date": "2026-12-15",
   "first": "2026-12-15",
   "hash": "f132f41ab140e395"
+ },
+ "youtube-ads": {
+  "date": "2026-12-16",
+  "first": "2026-12-16",
+  "hash": "6c7026a464e1de64"
  }
 }

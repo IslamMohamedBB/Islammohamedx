@@ -12,18 +12,19 @@
     {% if page.article %}<p class="upd">آخر تحديث: {{ page.updated }}</p>{% endif %}
     <div class="acts">
       <a class="btn btn-wa" href="{{ wa(page.wa_msg) }}" data-pkg="page-hero">{{ wa_icon }}<span>كلمنا على واتساب</span></a>
-      {% if page.slug != 'prices' %}<a class="btn btn-ghost" href="/prices/">الأسعار والباقات</a>{% else %}<a class="btn btn-ghost" href="#packages">الباقات</a>{% endif %}
+      {% if page.ghost %}<a class="btn btn-ghost" href="{{ page.ghost.href }}">{{ page.ghost.t }}</a>{% elif page.slug != 'prices' %}<a class="btn btn-ghost" href="/packages/">الباقات والأسعار</a>{% else %}<a class="btn btn-ghost" href="#packages">الباقات</a>{% endif %}
     </div>
   </div>
 </section>
 
-<section class="sec">
+{% if page.packages_first %}{{ parts.packages(tiers, includes, wa, wa_icon, check_icon, heading=False) }}{% endif %}
+<section class="sec{% if page.packages_first %} sec-tight-top{% endif %}">
   <div class="wrap{% if not page.wide %} prose{% endif %}">
     {{ page.body }}
   </div>
 </section>
 
-{% if page.show_packages %}{{ parts.packages(tiers, includes, wa, wa_icon, check_icon, heading=False, mist=True) }}{% endif %}
+{% if page.show_packages and not page.packages_first %}{{ parts.packages(tiers, includes, wa, wa_icon, check_icon, heading=False, mist=True) }}{% endif %}
 {% if page.after %}<section class="sec"><div class="wrap">{{ page.after }}</div></section>{% endif %}
 {% if page.slug != 'work' %}{{ parts.trust(trust) }}{% endif %}
 {% if page.faqs %}{{ parts.faq(page.faqs) }}{% endif %}

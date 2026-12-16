@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 (async()=>{
   const base=process.argv[2]; const b=await chromium.launch(); let fail=0;
   const ok=(n,c,x='')=>{console.log((c?'PASS ':'FAIL ')+n,x); if(!c) fail++;};
-  for(const path of ['how-to-make-ad/','','tiktok-ads/']){
+  for(const path of ['how-to-make-ad/','','tiktok-ads/','packages/','tiktok-promote/','youtube-ads/','ad-copy-examples/']){
     const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ar-EG'});
     const pg=await c.newPage(); const reqs=[];
     await pg.addInitScript(()=>{window.__opened=[];window.open=u=>{window.__opened.push(u);return {}}});
@@ -30,6 +30,18 @@ const {chromium}=require('playwright');
     await pg.click('.hdr .btn-wa'); const ev2=await pg.evaluate(()=>fbq.queue.map(a=>JSON.stringify([...a])).slice(-1)[0]); ok(path+' Contact on WhatsApp click',/"Contact"/.test(ev2),ev2);
     await c.close();
   }
+  // packages page: orders needed to cover a package
+  { const pg=await b.newPage(); await pg.route(/googletagmanager|facebook\.net|google-analytics|facebook\.com/,r=>r.abort());
+    await pg.goto(base+'packages/'); const rows=()=>pg.$$eval('[data-calc] tr[data-total]',t=>t.map(r=>r.innerText.replace(/\s+/g,' ').trim()).join(' | '));
+    ok('calc default', (await rows())==='5,000ج 25 أوردر 4 أوردرات | 10,000ج 50 أوردر 8 أوردرات | 20,000ج 100 أوردر 15 أوردر', await rows());
+    await pg.fill('#profit','٢٬٥٠٠'); ok('calc Arabic digits', /^5,000ج أوردرين أوردر واحد \| 10,000ج 4 أوردرات أوردر واحد/.test(await rows()), await rows());
+    await pg.fill('#profit','75.5'); ok('calc decimals', /^5,000ج 67 أوردر 10 أوردرات/.test(await rows()), await rows());
+    await pg.fill('#profit','abc'); ok('calc bad input', /اكتب مكسبك/.test(await rows()), await rows()); await pg.close(); }
+  // ad texts: copy button
+  { const c=await b.newContext({permissions:['clipboard-read','clipboard-write']}); const pg=await c.newPage(); await pg.route(/googletagmanager|facebook\.net|google-analytics|facebook\.com/,r=>r.abort());
+    await pg.goto(base+'ad-copy-examples/'); const n=await pg.$$eval('.cp',x=>[x.length,x.filter(e=>!e.hidden).length]); ok('copy buttons visible', n[0]>10&&n[0]===n[1], String(n));
+    await pg.click('.cp'); await pg.waitForTimeout(200); const t=await pg.evaluate(()=>navigator.clipboard.readText()); ok('copied text has 4 lines', t.split(/\n+/).length===4 && /تيشيرت/.test(t), '\n'+t);
+    ok('button feedback', await pg.textContent('.cp')==='اتنسخ'); await c.close(); }
   // first tap before load also starts the trackers
   await b.close(); console.log('failed',fail); process.exit(fail?1:0);
 })();

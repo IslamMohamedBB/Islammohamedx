@@ -9,13 +9,13 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#2340E0">
 <meta name="copyright" content="© {{ year }} CTRL Solutions">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ 'article' if page.article else 'website' }}">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="CTRL Solutions">
 <meta property="og:title" content="{{ page.og_title or page.title }}">
 <meta property="og:description" content="{{ page.desc }}">
 <meta property="og:url" content="{{ page.url }}">
-<meta property="og:image" content="{{ base }}/assets/img/{{ og }}">
+<meta property="og:image" content="{{ base }}/assets/img/{{ page.og or og }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@ d.readyState==='complete'?soon():w.addEventListener('load',soon);['pointerdown',
   <div class="wrap">
     <a class="brand" href="/" aria-label="إعلانات ممولة من CTRL Solutions، الرئيسية">{{ logo }}<span>إعلانات<br>ممولة</span></a>
     <nav aria-label="القائمة">
-      <a href="/#packages">الباقات</a>
+      <a href="/packages/">الباقات</a>
       <a href="/prices/">الأسعار</a>
       <a href="/work/">أعمالنا</a>
       <a href="/websites-apps/">مواقع وأبليكيشن</a>
@@ -49,10 +49,12 @@ d.readyState==='complete'?soon():w.addEventListener('load',soon);['pointerdown',
   </div>
 </header>
 <nav class="mnav" aria-label="أقسام الموقع">
+  <a href="/packages/">الباقات</a>
   <a href="/prices/">الأسعار</a>
   <a href="/facebook-instagram-ads/">فيسبوك وإنستجرام</a>
   <a href="/tiktok-ads/">تيك توك</a>
   <a href="/google-ads/">جوجل</a>
+  <a href="/youtube-ads/">يوتيوب</a>
   <a href="/pay-without-visa/">الدفع من غير فيزا</a>
   <a href="/industries/">حسب نشاطك</a>
   <a href="/work/">أعمالنا</a>
@@ -72,24 +74,34 @@ d.readyState==='complete'?soon():w.addEventListener('load',soon);['pointerdown',
       <ul>
         <li><a href="/facebook-instagram-ads/">إعلان فيسبوك وإنستجرام</a></li>
         <li><a href="/tiktok-ads/">إعلان تيك توك</a></li>
-        <li><a href="/google-ads/">إعلانات جوجل ويوتيوب</a></li>
+        <li><a href="/google-ads/">إعلانات جوجل</a></li>
+        <li><a href="/youtube-ads/">إعلان يوتيوب</a></li>
         <li><a href="/messages-ads/">إعلان رسايل واتساب</a></li>
         <li><a href="/website-sales-ads/">إعلان مبيعات للموقع</a></li>
-        <li><a href="/video-promotion/">ترويج فيديو</a></li>
+        <li><a href="/tiktok-promote/">ترويج تيك توك بفودافون كاش</a></li>
+        <li><a href="/video-promotion/">ترويج ريلز وفيديو</a></li>
         <li><a href="/page-promotion/">تمويل صفحة فيسبوك وتيك توك</a></li>
       </ul>
     </div>
     <div>
-      <h2>اعرف أكتر</h2>
+      <h2>الأسعار والشركة</h2>
       <ul>
+        <li><a href="/packages/">باقات الإعلانات الممولة</a></li>
         <li><a href="/prices/">أسعار الإعلانات الممولة</a></li>
         <li><a href="/pay-without-visa/">الدفع من غير فيزا</a></li>
-        <li><a href="/how-to-make-ad/">طريقة عمل إعلان ممول</a></li>
-        <li><a href="/media-buyer/">ميديا باير في مصر</a></li>
-        <li><a href="/industries/">إعلانات حسب نشاطك</a></li>
         <li><a href="/work/">سابقة الأعمال</a></li>
         <li><a href="/websites-apps/">مواقع وأبليكيشنات</a></li>
         <li><a href="https://ctrlsolutions-eg.com/ar/">موقع CTRL Solutions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>أدلة وشروحات</h2>
+      <ul>
+        <li><a href="/how-to-make-ad/">طريقة عمل إعلان ممول</a></li>
+        <li><a href="/ad-copy-examples/">صيغة إعلان ممول جاهزة</a></li>
+        <li><a href="/ad-account-restricted/">حل الحساب الإعلاني المقيد</a></li>
+        <li><a href="/media-buyer/">ميديا باير في مصر</a></li>
+        <li><a href="/industries/">إعلانات حسب نشاطك</a></li>
       </ul>
     </div>
     <p class="legal">© {{ year }} CTRL Solutions. كل الحقوق محفوظة. الصور والتصميمات في الموقع ملك CTRL Solutions وعملائها. <a href="https://ctrlsolutions-eg.com/ar/copyright/">حقوق الملكية</a></p>

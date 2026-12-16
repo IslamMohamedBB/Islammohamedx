@@ -111,6 +111,48 @@
     }, true);
   }
 
+  /* packages page: orders needed to cover each package */
+  var cal = document.querySelector("[data-calc]");
+  if (cal) {
+    var pin = cal.querySelector("input");
+    var num = function (s) {
+      return parseFloat(s.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/٫/g, ".").replace(/[^\d.]/g, ""));
+    };
+    var ord = function (n) {
+      return n === 1 ? "أوردر واحد" : n === 2 ? "أوردرين" : fmt(n) + (n < 11 ? " أوردرات" : " أوردر");
+    };
+    pin.addEventListener("input", function () {
+      var p = num(pin.value);
+      cal.querySelectorAll("tr[data-total]").forEach(function (r) {
+        var n = p > 0 ? Math.ceil(+r.getAttribute("data-total") / p) : 0;
+        r.querySelector("[data-n]").textContent = n ? ord(n) : "اكتب مكسبك";
+        r.querySelector("[data-d]").textContent = n ? ord(Math.ceil(n / 7)) : "";
+      });
+    });
+  }
+
+  /* ready ad texts: copy button */
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    var q = b.closest("figure").querySelector("blockquote"), back;
+    b.hidden = false;
+    var done = function () {
+      b.textContent = "اتنسخ";
+      b.classList.add("ok");
+      clearTimeout(back);
+      back = setTimeout(function () { b.textContent = "نسخ"; b.classList.remove("ok"); }, 1800);
+      try { if (typeof gtag === "function") gtag("event", "copy_ad_text", { template: b.getAttribute("data-copy") }); } catch (e) {}
+    };
+    var old = function () {
+      var r = document.createRange(), s = getSelection();
+      r.selectNodeContents(q); s.removeAllRanges(); s.addRange(r);
+      try { if (document.execCommand("copy")) { s.removeAllRanges(); done(); } } catch (e) {}
+    };
+    b.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(q.innerText.trim()).then(done, old);
+      else old();
+    });
+  });
+
   /* WhatsApp click tracking */
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href^='https://wa.me/']");
