@@ -261,6 +261,30 @@ p{margin:0 0 1em}
 .calc .tbl th{background:transparent}
 .calc .tbl td{font-weight:700}
 .calc .tbl tr:last-child td{border-bottom:0}
+/* other calculators: a row of inputs, then the results */
+.calc-in{display:grid;gap:14px}
+@media(min-width:620px){.calc-in{grid-template-columns:repeat(3,1fr);align-items:end}}
+.calc .calc-in label{margin:0;font-size:.95rem;line-height:1.5}
+.calc .calc-in input,.calc .calc-in select{display:block;max-width:none;margin-top:6px}
+.calc select,.calc input[type=file]{font:400 1rem/1.4 var(--f);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:54px;width:100%;max-width:none;text-align:start}
+.calc select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(35,64,224,.15)}
+.res{margin:12px 0 4px}
+.res div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.res div:last-child{border-bottom:0}
+.res dt{color:var(--ink-2)}
+.res dd{margin:0;flex:none;max-width:50%;font-weight:800;text-align:end;font-variant-numeric:tabular-nums}
+/* picture size tool and the safe-area drawing */
+.rz-two{display:grid;gap:14px;margin-top:14px}
+@media(min-width:620px){.rz-two{grid-template-columns:1fr 1fr}}
+.rz-msg{font-size:.95rem;margin:14px 0 0;min-height:1.6em}
+.rz-out{margin:14px 0 14px}
+.rz-out img{width:auto;max-height:460px;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.prose .safe{display:grid;gap:18px;align-items:center;margin:18px 0}
+@media(min-width:560px){.prose .safe{grid-template-columns:170px 1fr;gap:26px}}
+.safe svg{width:170px;height:auto;display:block}
+.safe figcaption{color:var(--ink-2)}
+.prose .sheet{max-width:420px;margin:18px 0}
+.sheet img{border:1px solid var(--line);border-radius:var(--r-m)}
 /* ready ad texts */
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
 .jump a{font-size:.9rem;font-weight:700;line-height:1.3;color:var(--ink);text-decoration:none;background:var(--mist);border-radius:999px;padding:10px 15px}

@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 (async()=>{
   const base=process.argv[2]; const b=await chromium.launch(); let fail=0;
   const ok=(n,c,x='')=>{console.log((c?'PASS ':'FAIL ')+n,x); if(!c) fail++;};
-  for(const path of ['how-to-make-ad/','','tiktok-ads/','packages/','tiktok-promote/','youtube-ads/','ad-copy-examples/']){
+  for(const path of ['how-to-make-ad/','','tiktok-ads/','packages/','tiktok-promote/','pay-without-visa/','ad-copy-examples/','ad-sizes/','restaurant-marketing/','price-on-private/','sell-online/','clinic-marketing/']){
     const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ar-EG'});
     const pg=await c.newPage(); const reqs=[];
     await pg.addInitScript(()=>{window.__opened=[];window.open=u=>{window.__opened.push(u);return {}}});
@@ -42,6 +42,31 @@ const {chromium}=require('playwright');
     await pg.goto(base+'ad-copy-examples/'); const n=await pg.$$eval('.cp',x=>[x.length,x.filter(e=>!e.hidden).length]); ok('copy buttons visible', n[0]>10&&n[0]===n[1], String(n));
     await pg.click('.cp'); await pg.waitForTimeout(200); const t=await pg.evaluate(()=>navigator.clipboard.readText()); ok('copied text has 4 lines', t.split(/\n+/).length===4 && /تيشيرت/.test(t), '\n'+t);
     ok('button feedback', await pg.textContent('.cp')==='اتنسخ'); await c.close(); }
+  // restaurants page: offer calculator; selling online page: cash-on-delivery calculator
+  { const open=async(path)=>{ const pg=await b.newPage(); await pg.route(/googletagmanager|facebook\.net|google-analytics|facebook\.com/,r=>r.abort()); await pg.goto(base+path); return pg; };
+    const set=async(pg,sel,vals)=>{ const f=await pg.$$(sel+' input'); for(let i=0;i<vals.length;i++) await f[i].fill(String(vals[i])); return (await pg.$$eval(sel+' dd',d=>d.map(x=>x.textContent))).join(' | '); };
+    let pg=await open('restaurant-marketing/'); const o='[data-offer]';
+    ok('offer default is what JS computes', (await pg.$$eval(o+' dd',d=>d.map(x=>x.textContent).join(' | ')))===await set(pg,o,[150,90,20]), await set(pg,o,[150,90,20]));
+    let r=await set(pg,o,['٢٠٠','٨٠','١٠']); ok('offer Arabic digits', r==='120ج | 100ج | 12 طبق', r);
+    r=await set(pg,o,[100,85,20]); ok('offer that loses money', r==='15ج | خسارة 5ج | بتخسر في كل طبق', r);
+    r=await set(pg,o,['','x','']); ok('offer empty input', /^اكتب أرقامك/.test(r), r); await pg.close();
+    pg=await open('sell-online/'); const q='[data-cod]'; const d0=await pg.$$eval(q+' dd',d=>d.map(x=>x.textContent).join(' | '));
+    r=await set(pg,q,[450,200,0,2,60,80]); ok('cod default is what JS computes', r===d0&&r==='1,080ج | 135ج | 188ج', r);
+    r=await set(pg,q,[300,250,40,3,70,50]); ok('cod losing product', r==='خسارة 640ج | خسارة 91ج | بتخسر حتى من غير إعلان', r); await pg.close(); }
+  // sizes page: picture tool, all in the browser
+  { const c=await b.newContext({viewport:{width:390,height:844}}); const pg=await c.newPage(); const posts=[]; await pg.route(/googletagmanager|facebook\.net|google-analytics|facebook\.com/,r=>r.abort());
+    pg.on('request',r=>{ if(r.method()!=='GET') posts.push(r.url()); });
+    await pg.goto(base+'ad-sizes/'); ok('size tool is visible', await pg.isVisible('#tool'));
+    const png=await pg.evaluate(()=>{const k=document.createElement('canvas');k.width=1600;k.height=1200;const x=k.getContext('2d');const g=x.createLinearGradient(0,0,1600,1200);g.addColorStop(0,'#c33');g.addColorStop(1,'#33c');x.fillStyle=g;x.fillRect(0,0,1600,1200);x.fillStyle='#fff';x.fillRect(0,0,60,60);return k.toDataURL('image/png').split(',')[1]});
+    const up=async()=>pg.setInputFiles('#rz-file',{name:'a.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+    const info=async()=>{ await pg.waitForTimeout(500); return pg.evaluate(async()=>{const i=document.querySelector('[data-out] img');await i.decode();return {w:i.naturalWidth,h:i.naturalHeight,dl:document.querySelector('[data-out] a').download,msg:document.querySelector('#tool [role=status]').textContent}}); };
+    await up(); let f=await info(); ok('resize keeps the whole picture', f.w===1080&&f.h===1350&&f.dl==='photo-1080x1350.jpg', JSON.stringify(f));
+    const sel=await pg.$$('#tool select'); await sel[1].selectOption('fill'); f=await info(); ok('resize crop message', f.w===1080&&f.h===1350&&/40% من الجناب/.test(f.msg), JSON.stringify(f));
+    await sel[0].selectOption('851x315'); f=await info(); ok('resize cover', f.w===851&&f.h===315&&/فوق وتحت/.test(f.msg), JSON.stringify(f));
+    ok('nothing uploaded', posts.length===0, String(posts));
+    ok('own picture can be saved', await pg.evaluate(()=>{const e=new MouseEvent('contextmenu',{bubbles:true,cancelable:true});document.querySelector('[data-out] img').dispatchEvent(e);return !e.defaultPrevented}));
+    await pg.setInputFiles('#rz-file',{name:'x.png',mimeType:'image/png',buffer:Buffer.from('not a picture')}); await pg.waitForTimeout(300);
+    ok('bad file message', /مش بتفتح/.test(await pg.textContent('#tool [role=status]'))&&!(await pg.isVisible('[data-out]'))); await c.close(); }
   // first tap before load also starts the trackers
   await b.close(); console.log('failed',fail); process.exit(fail?1:0);
 })();

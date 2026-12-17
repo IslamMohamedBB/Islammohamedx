@@ -79,7 +79,7 @@ for p,x in sorted(pages.items()):
         if x.meta.get("robots","").startswith("noindex"): errs.append(f"{p}: noindex")
     txt=" ".join(x.text)
     for bad in ("فوري ","فوري.","فوري،","أرخص شركة","أفضل شركة","رقم 1","رقم واحد","مضمونة 100"):
-        if bad in txt: warn.append(f"{p}: contains '{bad.strip()}'")
+        if re.search(re.escape(bad)+(r"(?!\d)" if bad[-1].isdigit() else ""),txt): warn.append(f"{p}: contains '{bad.strip()}'")
 sm=open(os.path.join(D,"sitemap.xml"),encoding="utf-8").read()
 locs=re.findall(r"<loc>(.*?)</loc>",sm)
 for p in pages:

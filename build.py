@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import shutil
 import urllib.parse
 from datetime import date
@@ -35,7 +36,7 @@ def hashed(src_rel, dst_dir, stem, ext):
 
 def copy_images():
     out = os.path.join(DIST, "assets", "img")
-    for sub in ("brands", "work", "apps", "proof"):
+    for sub in ("brands", "work", "apps", "proof", "guides"):
         os.makedirs(os.path.join(out, sub), exist_ok=True)
         for f in os.listdir(os.path.join(SRC, sub)):
             shutil.copy2(os.path.join(SRC, sub, f), os.path.join(out, sub, f))
@@ -72,8 +73,24 @@ def offers():
 
 
 def strip_tags(s):
-    import re
     return re.sub(r"<[^>]+>", "", s).strip()
+
+
+SIZE = re.compile(r"\d(?:[\d,.]*\d)? × \d(?:[\d,.]*\d)?")
+
+
+def ltr_sizes(html):
+    """Keep «1080 × 1350» in width × height order on screen: Arabic text flips it otherwise."""
+    out, option = [], False
+    for part in re.split(r"(<[^>]+>)", html):
+        if part.startswith("<"):
+            option = part.startswith("<option") or (option and not part.startswith("</option"))
+        elif option:
+            part = SIZE.sub(lambda m: f"\u2066{m.group()}\u2069", part)
+        else:
+            part = SIZE.sub(lambda m: f'<bdi dir="ltr">{m.group()}</bdi>', part)
+        out.append(part)
+    return "".join(out)
 
 
 STATE = os.path.join(ROOT, "lastmod.json")
@@ -184,9 +201,10 @@ def main():
         lm = lastmod(state, p["slug"], p)
         page["jsonld"] = jsonld_page(p, page["url"], lm)
         page["updated"] = date_ar(lm["date"])
-        page["faqs"] = [{"q": q["q"], "a": Markup(q["a"])} for q in p.get("faqs", [])]
+        page["faqs"] = [{"q": q["q"], "a": Markup(ltr_sizes(q["a"]))} for q in p.get("faqs", [])]
         page["related"] = [C.REL[k] for k in p["related"]]
-        page["body"] = Markup(p["body"])
+        page["body"] = Markup(ltr_sizes(p["body"]))
+        page["lead"] = Markup(ltr_sizes(p["lead"]))
         page.setdefault("after", "")
         html = env.get_template("page.html").render(page=page, trust=C.TRUST, **g)
         d = os.path.join(DIST, p["slug"])

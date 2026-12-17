@@ -1,8 +1,8 @@
 {
  "": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "first": "2026-12-15",
-  "hash": "0c3084b856eb72fc"
+  "hash": "515fb05d1cbbbaae"
  },
  "ad-account-restricted": {
   "date": "2026-12-16",
@@ -10,9 +10,19 @@
   "hash": "d944d1a62da0c8f5"
  },
  "ad-copy-examples": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "first": "2026-12-16",
-  "hash": "8484767ca7d3ac84"
+  "hash": "da6aa8c0831f0212"
+ },
+ "ad-sizes": {
+  "date": "2026-12-17",
+  "first": "2026-12-17",
+  "hash": "2c1e2f8ccb37d23c"
+ },
+ "clinic-marketing": {
+  "date": "2026-12-17",
+  "first": "2026-12-17",
+  "hash": "95c428c5ff1ab7e4"
  },
  "facebook-instagram-ads": {
   "date": "2026-12-16",
@@ -25,14 +35,14 @@
   "hash": "81be195674ee3eb2"
  },
  "how-to-make-ad": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "first": "2026-12-15",
-  "hash": "3003261413f8aeea"
+  "hash": "5eba6cb0a49a6530"
  },
  "industries": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "first": "2026-12-15",
-  "hash": "510bd3d0538b1ec8"
+  "hash": "9de175403740013e"
  },
  "media-buyer": {
   "date": "2026-12-16",
@@ -40,14 +50,14 @@
   "hash": "137b60afe2c9b3b4"
  },
  "messages-ads": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "first": "2026-12-15",
-  "hash": "1d5a327287274cbd"
+  "hash": "44450c577f5abced"
  },
  "packages": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "first": "2026-12-16",
-  "hash": "9c0ea4bd570f4fd0"
+  "hash": "1e54414344816d06"
  },
  "page-promotion": {
   "date": "2026-12-16",
@@ -55,29 +65,44 @@
   "hash": "e047d6b376086589"
  },
  "pay-without-visa": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "first": "2026-12-15",
-  "hash": "52b2e2bfbf50ddc9"
+  "hash": "ec87487dde8d98c5"
+ },
+ "price-on-private": {
+  "date": "2026-12-17",
+  "first": "2026-12-17",
+  "hash": "5cf504da21717554"
  },
  "prices": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "first": "2026-12-15",
-  "hash": "2c9dcb60337a6227"
+  "hash": "1fea3ecd6ce10d73"
+ },
+ "restaurant-marketing": {
+  "date": "2026-12-17",
+  "first": "2026-12-17",
+  "hash": "fb258da90b828b6a"
+ },
+ "sell-online": {
+  "date": "2026-12-17",
+  "first": "2026-12-17",
+  "hash": "16ada14f91f98c2d"
  },
  "tiktok-ads": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "first": "2026-12-15",
-  "hash": "b4973a98580f36d0"
+  "hash": "a214fef93e46fc58"
  },
  "tiktok-promote": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "first": "2026-12-16",
-  "hash": "b3502ee99e5390e1"
+  "hash": "5621fe9fde73495f"
  },
  "video-promotion": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "first": "2026-12-15",
-  "hash": "ec4fa957d53c582a"
+  "hash": "5ce009bc74982fad"
  },
  "website-sales-ads": {
   "date": "2026-12-16",
