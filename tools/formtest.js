@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 (async()=>{
   const base=process.argv[2]; const b=await chromium.launch(); let fail=0;
   const ok=(n,c,x='')=>{console.log((c?'PASS ':'FAIL ')+n,x); if(!c) fail++;};
-  for(const path of ['how-to-make-ad/','','tiktok-ads/','packages/','tiktok-promote/','pay-without-visa/','ad-copy-examples/','ad-sizes/','restaurant-marketing/','price-on-private/','sell-online/','clinic-marketing/']){
+  for(const path of ['how-to-make-ad/','','tiktok-ads/','packages/','tiktok-promote/','pay-without-visa/','ad-copy-examples/','ad-sizes/','restaurant-marketing/','price-on-private/','sell-online/','clinic-marketing/','shop-marketing/']){
     const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ar-EG'});
     const pg=await c.newPage(); const reqs=[];
     await pg.addInitScript(()=>{window.__opened=[];window.open=u=>{window.__opened.push(u);return {}}});
@@ -50,6 +50,11 @@ const {chromium}=require('playwright');
     let r=await set(pg,o,['٢٠٠','٨٠','١٠']); ok('offer Arabic digits', r==='120ج | 100ج | 12 طبق', r);
     r=await set(pg,o,[100,85,20]); ok('offer that loses money', r==='15ج | خسارة 5ج | بتخسر في كل طبق', r);
     r=await set(pg,o,['','x','']); ok('offer empty input', /^اكتب أرقامك/.test(r), r); await pg.close();
+    pg=await open('shop-marketing/');
+    ok('shop offer default is what JS computes', (await pg.$$eval(o+' dd',d=>d.map(x=>x.textContent).join(' | ')))===await set(pg,o,[200,140,10]), await set(pg,o,[200,140,10]));
+    r=await set(pg,o,[200,140,10]); ok('shop offer in pieces', r==='60ج | 40ج | 15 قطعة', r);
+    r=await set(pg,o,[100,50,0]); ok('shop offer 10 pieces', r==='50ج | 50ج | 10 قطع', r);
+    r=await set(pg,o,[100,90,20]); ok('shop offer that loses money', r==='10ج | خسارة 10ج | بتخسر في كل قطعة', r); await pg.close();
     pg=await open('sell-online/'); const q='[data-cod]'; const d0=await pg.$$eval(q+' dd',d=>d.map(x=>x.textContent).join(' | '));
     r=await set(pg,q,[450,200,0,2,60,80]); ok('cod default is what JS computes', r===d0&&r==='1,080ج | 135ج | 188ج', r);
     r=await set(pg,q,[300,250,40,3,70,50]); ok('cod losing product', r==='خسارة 640ج | خسارة 91ج | بتخسر حتى من غير إعلان', r); await pg.close(); }

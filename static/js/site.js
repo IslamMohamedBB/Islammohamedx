@@ -133,19 +133,19 @@
     });
   }
 
-  /* restaurants page: what a discount does to the profit of one dish */
+  /* restaurants and shops pages: what a discount does to the profit of one dish (or piece: data-u1.. words) */
   var offer = document.querySelector("[data-offer]");
   if (offer) {
-    var oin = offer.querySelectorAll("input"), oout = offer.querySelectorAll("dd");
+    var oin = offer.querySelectorAll("input"), oout = offer.querySelectorAll("dd"), ow = offer.dataset;
     var dish = function (n) {
-      return n === 1 ? "طبق واحد" : n === 2 ? "طبقين" : fmt(n) + (n < 11 ? " أطباق" : " طبق");
+      return n === 1 ? (ow.u1 || "طبق واحد") : n === 2 ? (ow.u2 || "طبقين") : fmt(n) + " " + (n < 11 ? (ow.u3 || "أطباق") : (ow.u11 || "طبق"));
     };
     offer.addEventListener("input", function () {
       var p = num(oin[0].value), c = num(oin[1].value), d = num(oin[2].value);
       var ok = p > 0 && c >= 0 && d >= 0 && d < 100, a = p - c, b = p * (1 - d / 100) - c;
       oout[0].textContent = ok ? egp(a) : "اكتب أرقامك";
       oout[1].textContent = ok ? egp(b) : "";
-      oout[2].textContent = !ok ? "" : a <= 0 ? "السعر أقل من التكلفة أصلًا" : b <= 0 ? "بتخسر في كل طبق" : dish(Math.ceil(a * 10 / b - 1e-9));
+      oout[2].textContent = !ok ? "" : a <= 0 ? "السعر أقل من التكلفة أصلًا" : b <= 0 ? (ow.loss || "بتخسر في كل طبق") : dish(Math.ceil(a * 10 / b - 1e-9));
     });
   }
 

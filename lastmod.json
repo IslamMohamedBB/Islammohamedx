@@ -10,9 +10,9 @@
   "hash": "d944d1a62da0c8f5"
  },
  "ad-copy-examples": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "first": "2026-12-16",
-  "hash": "da6aa8c0831f0212"
+  "hash": "93eee44eaccb592f"
  },
  "ad-sizes": {
   "date": "2026-12-17",
@@ -40,9 +40,9 @@
   "hash": "5eba6cb0a49a6530"
  },
  "industries": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "first": "2026-12-15",
-  "hash": "9de175403740013e"
+  "hash": "073ec729db636f25"
  },
  "media-buyer": {
   "date": "2026-12-16",
@@ -75,9 +75,9 @@
   "hash": "5cf504da21717554"
  },
  "prices": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "first": "2026-12-15",
-  "hash": "1fea3ecd6ce10d73"
+  "hash": "134c0b4b1d4296a4"
  },
  "restaurant-marketing": {
   "date": "2026-12-17",
@@ -88,6 +88,11 @@
   "date": "2026-12-17",
   "first": "2026-12-17",
   "hash": "16ada14f91f98c2d"
+ },
+ "shop-marketing": {
+  "date": "2026-12-18",
+  "first": "2026-12-18",
+  "hash": "9c20d1f4551d2142"
  },
  "tiktok-ads": {
   "date": "2026-12-17",
@@ -100,9 +105,9 @@
   "hash": "5621fe9fde73495f"
  },
  "video-promotion": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "first": "2026-12-15",
-  "hash": "5ce009bc74982fad"
+  "hash": "a7da52d79775bce8"
  },
  "website-sales-ads": {
   "date": "2026-12-16",
