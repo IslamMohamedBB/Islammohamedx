@@ -1,0 +1,31 @@
+name: UGCArabia
+options:
+  bundleIdPrefix: com.ugcarabia
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: ar
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: R6TX8NC8M6
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_BITCODE: NO
+targets:
+  UGCArabia:
+    type: application
+    platform: iOS
+    sources:
+      - path: UGCArabia
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ugcarabia.app
+        PRODUCT_NAME: UGCArabia
+        INFOPLIST_FILE: UGCArabia/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
