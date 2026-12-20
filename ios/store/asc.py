@@ -120,8 +120,16 @@ def builds():
         a = b["attributes"]
         print("   build", a["version"], a["processingState"], a.get("uploadedDate"))
 
+def attach_build():
+    v = current_version()
+    bs = call("GET", f"/builds?filter[app]={APP_ID}&filter[processingState]=VALID&sort=-uploadedDate&limit=1")["data"]
+    if not bs: print("   no valid build yet"); return
+    b = bs[0]
+    call("PATCH", f"/appStoreVersions/{v['id']}/relationships/build", {"data": {"type": "builds", "id": b["id"]}})
+    print("   attached build", b["attributes"]["version"])
+
+step("attach newest build", attach_build)
 step("version metadata", version_meta)
-step("review details", review_detail)
 step("builds", builds)
 step("content rights", content_rights)
 step("app info", app_info)
