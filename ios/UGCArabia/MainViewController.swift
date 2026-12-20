@@ -311,6 +311,14 @@ extension MainViewController: WKNavigationDelegate {
                 present(a, animated: true)
                 return
             }
+            // memberships are not sold inside the iOS app; members who already have one keep all its features
+            if Self.isPurchasePath(url.path) {
+                decisionHandler(.cancel)
+                let a = UIAlertController(title: nil, message: "الصفحة دي مش متاحة في تطبيق iPhone.", preferredStyle: .alert)
+                a.addAction(UIAlertAction(title: "تمام", style: .default))
+                present(a, animated: true)
+                return
+            }
             return decisionHandler(.allow)
         }
 
@@ -339,6 +347,11 @@ extension MainViewController: WKNavigationDelegate {
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         webView.reload()
+    }
+
+    static func isPurchasePath(_ path: String) -> Bool {
+        let p = path.hasSuffix("/") && path.count > 1 ? String(path.dropLast()) : path
+        return ["/pro", "/pro/checkout", "/business/pro", "/business/pro/checkout", "/blackfriday"].contains(p)
     }
 
     private func handle(_ error: Error) {

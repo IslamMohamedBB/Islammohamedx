@@ -29,6 +29,7 @@ enum Bridge {
         'html.in-ios-app .social-auth,html.in-ios-app .social-auth + .divider-text{display:none!important}',
         'html.in-ios-app a[href^="/auth/google"],html.in-ios-app a[href^="/auth/facebook"]{display:none!important}',
         'html.in-ios-app a[href="/install-app"],html.in-ios-app a[href^="/install-app?"],html.in-ios-app .pwa-sheet{display:none!important}',
+        'html.in-ios-app a[href="/pro"],html.in-ios-app a[href^="/pro?"],html.in-ios-app a[href^="/pro#"],html.in-ios-app a[href^="/pro/checkout"],html.in-ios-app a[href="/business/pro"],html.in-ios-app a[href^="/business/pro?"],html.in-ios-app a[href^="/business/pro#"],html.in-ios-app a[href^="/business/pro/checkout"],html.in-ios-app a[href^="/blackfriday"],html.in-ios-app a[href^="https://ugc-arabia.com/pro"],html.in-ios-app a[href^="https://ugc-arabia.com/business/pro"],html.in-ios-app a[href*="ipn.eg"]{display:none!important}',
         'html.in-ios-app body{padding-bottom:0!important;-webkit-tap-highlight-color:transparent}'
       ].join('\n');
       var add = function () {
