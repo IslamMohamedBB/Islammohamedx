@@ -133,6 +133,11 @@ def attach_build():
     print("   attached build", b["attributes"]["version"])
     note("attached build " + b["attributes"]["version"])
 
+def status():
+    vers = call("GET", f"/apps/{APP_ID}/appStoreVersions?filter[platform]=IOS&limit=3")["data"]
+    for v in vers:
+        note("STATUS version " + v["attributes"]["versionString"] + ": " + v["attributes"]["appStoreState"])
+
 def submit():
     v = current_version()
     note("version state " + v["attributes"]["appStoreState"] + " " + v["attributes"]["versionString"])
@@ -155,6 +160,9 @@ def submit():
     res = call("PATCH", f"/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"], "attributes": {"submitted": True}}})
     if res: note("SUBMITTED for review: state " + res["data"]["attributes"]["state"])
 
+step("status", status)
+if os.environ.get("STATUS_ONLY") == "1":
+    print("done"); sys.exit(0)
 step("attach newest build", attach_build)
 step("version metadata", version_meta)
 step("builds", builds)
