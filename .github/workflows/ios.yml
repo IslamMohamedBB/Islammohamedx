@@ -43,8 +43,21 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
-          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
-          echo "KEY_PATH=$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" >> "$GITHUB_ENV"
+          OUT="$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+          # normalise whatever was pasted (CRLF, one long line, spaces, missing header) into a clean PEM file
+          python3 - "$OUT" <<'PY'
+          import os, re, sys, base64
+          raw = os.environ.get("ASC_KEY_P8", "")
+          body = re.sub(r"-----(BEGIN|END)[^-]*-----", "", raw)
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+          ok = True
+          try: der = base64.b64decode(body, validate=True)
+          except Exception: ok = False; der = b""
+          lines = [body[i:i+64] for i in range(0, len(body), 64)]
+          open(sys.argv[1], "w").write("-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n")
+          print(f"key check: base64_chars={len(body)} decodes={ok} der_bytes={len(der)} (a valid key is ~200 chars / ~138 bytes)")
+          PY
+          echo "KEY_PATH=$OUT" >> "$GITHUB_ENV"
 
       - name: Build (no signing) when no key yet
         if: ${{ env.HAS_KEY != 'true' }}
