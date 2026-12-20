@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 60
     defaults:
       run:
+        shell: bash
         working-directory: ios
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -47,7 +48,8 @@ jobs:
         if: ${{ env.ASC_KEY_ID == '' }}
         run: |
           xcodebuild -project UGCArabia.xcodeproj -scheme UGCArabia -configuration Release \
-            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build | tail -40
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -40
+          test -d "$RUNNER_TEMP/dd/Build/Products/Release-iphoneos/UGCArabia.app" && echo "BUILD OK: app bundle produced"
 
       - name: Archive
         if: ${{ env.ASC_KEY_ID != '' }}
