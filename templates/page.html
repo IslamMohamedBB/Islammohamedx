@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block main %}
+<section class="phero" aria-labelledby="h1">
+  <div class="wrap">
+    <ol class="crumbs" aria-label="مسار الصفحة">
+      <li><a href="/">{{ site.ROOT_CRUMB }}</a></li>
+      <li aria-current="page">{{ page.crumb }}</li>
+    </ol>
+    <h1 id="h1">{{ page.h1|nb }}</h1>
+    <p class="lead">{{ page.lead }}</p>
+    {% if page.article %}<p class="upd">آخر تحديث: {{ page.updated }}</p>{% endif %}
+    <div class="acts">
+      <a class="btn btn-wa" href="{{ wa(page.wa_msg) }}" data-pkg="page-hero">{{ wa_icon }}<span>كلمنا على واتساب</span></a>
+      {% if page.slug == 'prices' %}<a class="btn btn-ghost" href="#contact">اطلب عرض سعر</a>{% else %}<a class="btn btn-ghost" href="/prices/">الأسعار</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap{% if not page.wide %} prose{% endif %}">
+    {{ page.body }}
+  </div>
+</section>
+
+{% if not page.no_trust %}{{ parts.trust(C.TRUST, site.WORK_HREF) }}{% endif %}
+{% if page.faqs %}{{ parts.faq(page.faqs) }}{% endif %}
+{{ parts.related(page.related) }}
+{{ parts.leadform(page.cta_t, page.cta_d, page.goal or '') }}
+{% endblock %}

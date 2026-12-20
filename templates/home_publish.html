@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block main %}
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">{{ page.h1|nb }}</h1>
+      <p class="lead">{{ page.lead }}</p>
+      <div class="acts">
+        <a class="btn btn-wa" href="{{ wa(page.wa_msg) }}" data-pkg="hero">{{ wa_icon }}<span>كلمنا على واتساب</span></a>
+        <a class="btn btn-ghost" href="#compare">بنفسك ولا معانا؟</a>
+      </div>
+      <ul class="chips" aria-label="المتاجر">
+        <li>جوجل بلاي</li><li>آب ستور</li><li>من غير حساب مطوّر</li><li>من غير رسوم المتاجر</li>
+      </ul>
+    </div>
+    <div class="rcpt trk" data-tabs>
+      <div class="rcpt-head"><h2>رفع تطبيقك</h2><small>اختار المتجر</small></div>
+      <div class="tabs tabs-2" role="tablist" aria-label="المتجر">
+        <button type="button" role="tab" id="tb-gp" aria-controls="tp-gp" aria-selected="true" tabindex="0" data-msg="أهلاً CTRL Solutions 👋 عايز أرفع تطبيقي على جوجل بلاي. اسم التطبيق: ">جوجل بلاي</button>
+        <button type="button" role="tab" id="tb-as" aria-controls="tp-as" aria-selected="false" tabindex="-1" data-msg="أهلاً CTRL Solutions 👋 عايز أرفع تطبيقي على آب ستور. اسم التطبيق: ">آب ستور</button>
+      </div>
+      <ol class="trk-list" id="tp-gp" role="tabpanel" aria-labelledby="tb-gp">
+        <li><span>ملف التطبيق بصيغة AAB</span><em class="you">منك</em></li>
+        <li><span>صفحة المتجر: الاسم والوصف والصور</span><em>علينا</em></li>
+        <li><span>الخصوصية وبيانات الأمان والتصنيف</span><em>علينا</em></li>
+        <li><span>اختبار مغلق: 12 مختبر × 14 يوم<small>لو مطلوب</small></span><em>بنظبطه</em></li>
+        <li><span>المراجعة والنشر</span><em>بنتابعها</em></li>
+      </ol>
+      <ol class="trk-list" id="tp-as" role="tabpanel" aria-labelledby="tb-as" hidden>
+        <li><span>السورس كود أو مشروع التطبيق</span><em class="you">منك</em></li>
+        <li><span>صفحة التطبيق: الاسم والوصف والصور</span><em>علينا</em></li>
+        <li><span>بيانات الخصوصية والتصنيف العمري</span><em>علينا</em></li>
+        <li><span>مراجعة أبل والنشر</span><em>بنتابعها</em></li>
+      </ol>
+      <div class="rtotal"><span>يبدأ من</span><span class="tag">3,000ج</span></div>
+      <p class="rnote">على حساب CTRL Solutions: من غير حساب مطوّر، ولا رسوم جوجل بلاي 25$، ولا عضوية أبل 99$ في السنة.</p>
+      <a class="btn btn-wa" data-go data-pkg="tracker" href="{{ wa('أهلاً CTRL Solutions 👋 عايز أرفع تطبيقي على جوجل بلاي. اسم التطبيق: ') }}">{{ wa_icon }}<span>ابدأ رفع تطبيقك</span></a>
+    </div>
+  </div>
+</section>
+
+{{ parts.includes(site.INCLUDES, "إيه اللي داخل في الخدمة؟", "من أول ما تبعتلنا التطبيق لحد ما يبقى متاح للناس على المتجر.") }}
+
+<section class="sec sec-mist" id="compare" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="cmp-h">ترفع بنفسك ولا على حسابنا؟</h2>
+      <p>الحسبة كاملة، بالأرقام اللي جوجل وأبل كاتبينها.</p>
+    </div>
+    {{ Markup(site.COMPARE) }}
+  </div>
+</section>
+
+{{ parts.steps(site.STEPS, mist=False) }}
+
+<section class="sec sec-mist" aria-labelledby="name-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="name-h">التطبيق هيظهر إزاي على المتجر؟</h2>
+      <p>اسم التطبيق وأيقونته وصفحته باسم نشاطك. واسم المطوّر اللي بيظهر تحت التطبيق هيبقى CTRL Solutions، زي التطبيقات اللي منشورة باسمنا دلوقتي.</p>
+      <div class="acts"><a class="btn btn-line" href="{{ C.PLAY_DEV }}" rel="noopener" target="_blank">شوف تطبيقاتنا على جوجل بلاي</a></div>
+    </div>
+    {{ Markup(C.grid_apps()) }}
+  </div>
+</section>
+
+{{ parts.ask(site.ASK, "قبل ما تبعت تطبيقك", "أسئلة بنتسألها كل يوم، وإجاباتنا عليها.") }}
+
+<section class="sec sec-mist" aria-labelledby="next-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="next-h">معندكش تطبيق لسه؟</h2>
+      <p>نعملك التطبيق من الأول على أندرويد وآيفون، والرفع داخل في السعر. ولو محتاج متجر أو موقع، بنعمله كمان.</p>
+    </div>
+    <ul class="rel rel-1">
+      <li><a href="https://apps.ctrlsolutions-eg.com/">برمجة تطبيق أندرويد وآيفون<span>من 20,000ج والرفع على المتجرين داخل</span></a></li>
+      <li><a href="https://web.ctrlsolutions-eg.com/">تصميم مواقع ومتاجر<span>من 15,000ج شامل الدومين والاستضافة سنة</span></a></li>
+    </ul>
+  </div>
+</section>
+
+{{ parts.founder() }}
+{{ parts.faq(page.faqs) }}
+{{ parts.related(page.related) }}
+{{ parts.leadform("ابعتلنا تطبيقك", "اكتب اسم التطبيق، وعايز ترفعه فين، وجاهز ولا لأ، ونرد عليك بالخطوات والسعر.") }}
+{% endblock %}

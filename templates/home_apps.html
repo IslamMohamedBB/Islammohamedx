@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block preload %}<link rel="preload" as="image" href="/assets/img/apps/dd-perfumes.w.webp" fetchpriority="high">
+{% endblock %}
+{% block main %}
+<section class="hero hero-ink" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">{{ page.h1|nb }}</h1>
+      <p class="lead">{{ page.lead }}</p>
+      <div class="acts">
+        <a class="btn btn-wa" href="{{ wa(page.wa_msg) }}" data-pkg="hero">{{ wa_icon }}<span>كلمنا على واتساب</span></a>
+        <a class="btn btn-ghost" href="#incl">اللي داخل في السعر</a>
+      </div>
+      <ul class="chips" aria-label="المنصات">
+        <li>أندرويد</li><li>آيفون</li><li>جوجل بلاي</li><li>آب ستور</li>
+      </ul>
+    </div>
+    <div class="showcase">
+      <div class="phones">
+        <figure class="ph ph-side"><img src="/assets/img/apps/turkish.w.webp" width="440" height="900" alt="{{ C.APPS[1].alt }}" decoding="async"></figure>
+        <figure class="ph ph-main"><img src="/assets/img/apps/dd-perfumes.w.webp" width="440" height="900" alt="{{ C.APPS[0].alt }}" fetchpriority="high" decoding="async"></figure>
+        <figure class="ph ph-side"><img src="/assets/img/apps/prizero.w.webp" width="440" height="900" alt="{{ C.APPS[2].alt }}" decoding="async"></figure>
+      </div>
+      <p class="phones-cap">تطبيقات منشورة باسم CTRL Solutions على جوجل بلاي. <a href="{{ C.PLAY_DEV }}" rel="noopener" target="_blank">شوفها على المتجر</a></p>
+      <p class="ptag"><small>يبدأ من</small><b>20,000ج</b><span>أندرويد وآيفون، ومرفوع على المتجرين</span></p>
+    </div>
+  </div>
+</section>
+
+{{ parts.includes(site.INCLUDES, "إيه اللي داخل في الـ 20,000ج؟", "تطبيق لنشاطك على النظامين، ومنشور على المتجرين من غير ما تفتح حساب مطوّر.") }}
+
+<section class="sec sec-mist" aria-labelledby="pick-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="pick-h">عايز تطبيق لإيه؟</h2></div>
+    <div class="plats plats-2">
+      <a class="plat" href="/store-app/"><strong>تطبيق لمتجرك</strong><span>منتجاتك وأسعارك في أيقونة على موبايل العميل، يرجع يطلب منها من غير ما يدوّر عليك.</span><em>تطبيق متجر إلكتروني بالتفصيل</em></a>
+      <a class="plat" href="/website-to-app/"><strong>تحويل موقعك لتطبيق</strong><span>عندك موقع شغال؟ نحوّله لتطبيق، ونقولك الطريقة المناسبة لكل متجر.</span><em>تحويل موقع إلى تطبيق بالتفصيل</em></a>
+    </div>
+    <p class="hint">تطبيق لخدمة أو حجز أو فكرة تانية؟ اكتبلنا الفكرة في <a href="#contact">الفورم</a> ونرد عليك.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="pub-h">
+  <div class="wrap">
+    <div>
+      <h2 id="pub-h">3 تطبيقات منشورة باسم CTRL Solutions</h2>
+      <p>تقدر تنزّلهم دلوقتي من جوجل بلاي وتجرّبهم بنفسك قبل ما تكلمنا.</p>
+      <ul class="pubs">
+        <li><b>DD Perfumes Store</b><span>تطبيق متجر عطور</span></li>
+        <li><b>PRIZERO</b><span>تطبيق متجر لابتوبات استيراد</span></li>
+        <li><b>Turkish Perfumes</b><span>تطبيق متجر عطور تركية</span></li>
+      </ul>
+      <div class="acts"><a class="btn btn-line" href="{{ C.PLAY_DEV }}" rel="noopener" target="_blank">صفحة CTRL Solutions على جوجل بلاي</a></div>
+    </div>
+  </div>
+</section>
+
+{{ parts.steps(site.STEPS) }}
+
+<section class="sec" aria-labelledby="rules-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="rules-h">شروط المتاجر في سطرين</h2>
+      <p>قبل ما تعمل تطبيق، اعرف إن جوجل وأبل بيراجعوا كل تطبيق قبل النشر. ودول أهم شرطين:</p>
+    </div>
+    {{ Markup(site.RULES) }}
+    <p class="hint">إحنا بنمشي في الخطوات دي معاك، والرفع على حساب CTRL Solutions.</p>
+  </div>
+</section>
+
+{{ parts.trust(C.TRUST, site.WORK_HREF) }}
+
+{{ parts.ask(site.ASK, "اسأل أي شركة تطبيقات الأسئلة دي", "قبل ما تدفع، قارن الإجابات. ودي إجاباتنا إحنا.", mist=True) }}
+
+<section class="sec" aria-labelledby="next-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="next-h">عندك تطبيق جاهز؟ أو لسه معندكش متجر؟</h2>
+      <p>لو التطبيق جاهز وعايز ترفعه بس، دي خدمة لوحدها. ولو محتاج متجر الأول، بنعمله وبعدين نعمل تطبيقه.</p>
+    </div>
+    <ul class="rel rel-1">
+      <li><a href="https://publish.ctrlsolutions-eg.com/">رفع التطبيقات على جوجل بلاي وآب ستور<span>من 3,000ج على حساب CTRL Solutions</span></a></li>
+      <li><a href="https://web.ctrlsolutions-eg.com/">تصميم مواقع ومتاجر<span>من 15,000ج شامل الدومين والاستضافة سنة</span></a></li>
+    </ul>
+  </div>
+</section>
+
+{{ parts.founder() }}
+{{ parts.faq(page.faqs) }}
+{{ parts.related(page.related) }}
+{{ parts.leadform("ابعتلنا فكرة تطبيقك", "اكتب نشاطك وعايز التطبيق يعمل إيه، ونرد عليك بعرض سعر واضح باللي داخل فيه.") }}
+{% endblock %}

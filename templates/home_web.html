@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% import "parts.html" as parts with context %}
+{% block main %}
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">{{ page.h1|nb }}</h1>
+      <p class="lead">{{ page.lead }}</p>
+      <div class="acts">
+        <a class="btn btn-wa" href="{{ wa(page.wa_msg) }}" data-pkg="hero">{{ wa_icon }}<span>كلمنا على واتساب</span></a>
+        <a class="btn btn-ghost" href="#incl">اللي داخل في السعر</a>
+      </div>
+      <ul class="chips" aria-label="بنعمل إيه">
+        <li>متجر إلكتروني</li><li>موقع شركة</li><li>لوحة تحكم</li><li>دفع عند الاستلام</li>
+      </ul>
+    </div>
+    <div class="showcase">
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">{{ icon.lock }}<bdi dir="ltr">yourbrand.com</bdi></span></div>
+        <div class="mock-body">
+          <div class="mock-nav"><b>براندك</b><span>الرئيسية</span><span>المنتجات</span><span class="mock-cart">{{ icon.cart }}<em>2</em></span></div>
+          <div class="mock-strip">وصل حديثًا</div>
+          <div class="mock-grid">
+            <div class="mock-p"><div class="mock-img m1"><i></i></div><b>عطر 100 مل</b><span>650ج</span><em>اطلب</em></div>
+            <div class="mock-p"><div class="mock-img m2"><i></i></div><b>ساعة كلاسيك</b><span>1,200ج</span><em>اطلب</em></div>
+            <div class="mock-p"><div class="mock-img m3"><i></i></div><b>شنطة جلد</b><span>890ج</span><em>اطلب</em></div>
+          </div>
+        </div>
+        <div class="mock-toast">{{ check_icon }}<span>أوردر جديد<small>الدفع عند الاستلام · 650ج</small></span></div>
+      </div>
+      <p class="ptag"><small>يبدأ من</small><b>15,000ج</b><span>شامل الدومين والاستضافة سنة</span></p>
+    </div>
+  </div>
+</section>
+
+{{ parts.includes(site.INCLUDES, "إيه اللي داخل في الـ 15,000ج؟", "سعر واحد مكتوب من الأول، وفيه كل اللي محتاجه عشان تبدأ تبيع أونلاين.") }}
+
+<section class="sec sec-mist" aria-labelledby="pick-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="pick-h">محتاج متجر ولا موقع تعريفي؟</h2></div>
+    <div class="plats plats-2">
+      <a class="plat" href="/online-store/"><strong>متجر إلكتروني</strong><span>لو بتبيع منتجات: صفحات منتجات، وسلة، ودفع عند الاستلام وأونلاين، ولوحة تتابع منها الطلبات.</span><em>تصميم متجر إلكتروني بالتفصيل</em></a>
+      <a class="plat" href="/company-website/"><strong>موقع شركة أو خدمة</strong><span>لشركة أو عيادة أو صالون أو مطعم: خدماتك، وأسعارك، وأعمالك، وإزاي يوصلولك.</span><em>تصميم موقع شركة بالتفصيل</em></a>
+    </div>
+    <p class="hint">مش عارف تختار؟ اقرا <a href="/own-store/">متجر خاص ولا شوبيفاي؟</a> أو <a href="/cod-store/">متجر بالدفع عند الاستلام</a>، أو كلمنا وقولنا نشاطك.</p>
+  </div>
+</section>
+
+{{ parts.steps(site.STEPS, mist=False) }}
+
+<section class="sec sec-mist" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="work-h">مواقع ومتاجر من شغلنا</h2>
+      <p>متاجر عطور وإلكترونيات، ومواقع خدمات.</p>
+    </div>
+    <ul class="strip">
+      {% for w in C.SITES %}<li><figure><img src="/assets/img/work/{{ w.file }}" width="720" height="960" alt="{{ w.alt }}" loading="lazy" decoding="async"><figcaption>{{ w.cap }}</figcaption></figure></li>{% endfor %}
+    </ul>
+    <p class="more"><a href="/work/">كل الأعمال</a></p>
+  </div>
+</section>
+
+{{ parts.trust(C.TRUST, "", "") }}
+
+{{ parts.ask(site.ASK, "اسأل أي شركة تصميم مواقع الأسئلة دي", "قبل ما تدفع، قارن الإجابات. ودي إجاباتنا إحنا.", mist=True) }}
+
+<section class="sec" aria-labelledby="next-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="next-h">المتجر خلص؟ خلّيه يبيع</h2>
+      <p>بنشغّل إعلانات متجرك على فيسبوك وإنستجرام وتيك توك وجوجل، والبيكسل بيبقى متركّب صح من أول يوم. وعايز زباينك يلاقوا متجرك كتطبيق على موبايلهم؟ بنعمل ده كمان.</p>
+    </div>
+    <ul class="rel rel-1">
+      <li><a href="https://e3lan.ctrlsolutions-eg.com/">إعلانات ممولة لمتجرك<span>باقات من 5,000ج في الأسبوع شاملة الإعلان والإدارة</span></a></li>
+      <li><a href="https://apps.ctrlsolutions-eg.com/store-app/">تطبيق لمتجرك<span>أندرويد وآيفون من 20,000ج ومرفوع على المتاجر</span></a></li>
+    </ul>
+  </div>
+</section>
+
+{{ parts.founder() }}
+{{ parts.faq(page.faqs) }}
+{{ parts.related(page.related) }}
+{{ parts.leadform("ابعتلنا ونبدأ", "اكتب اسم نشاطك ومحتاج إيه، ونرد عليك بعرض سعر واضح باللي داخل فيه.") }}
+{% endblock %}

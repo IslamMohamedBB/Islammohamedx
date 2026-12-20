@@ -1,0 +1,130 @@
+{% macro includes(items, title, text="", mist=False, id="incl") %}
+<section class="sec{% if mist %} sec-mist{% endif %}" id="{{ id }}" aria-labelledby="{{ id }}-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="{{ id }}-h">{{ title }}</h2>
+      {% if text %}<p>{{ text }}</p>{% endif %}
+    </div>
+    <ul class="goals goals-list">
+      {% for g in items %}
+      <li class="goal">
+        <div class="ico" aria-hidden="true">{{ g.icon }}</div>
+        <div><h3>{{ g.t }}</h3><p>{{ g.d }}</p></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro steps(items, title="هنبدأ إزاي؟", mist=True) %}
+<section class="sec{% if mist %} sec-mist{% endif %}" aria-labelledby="steps-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="steps-h">{{ title }}</h2></div>
+    <ol class="steps">
+      {% for t, d in items %}<li><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro ask(items, title, text, mist=False) %}
+<section class="sec{% if mist %} sec-mist{% endif %}" aria-labelledby="ask-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="ask-h">{{ title }}</h2>
+      <p>{{ text }}</p>
+    </div>
+    <dl class="ask">
+      {% for q, a in items %}<div><dt>{{ q }}</dt><dd>{{ a }}</dd></div>{% endfor %}
+    </dl>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro faq(items, title="أسئلة بتتسأل كتير") %}
+<section class="sec" aria-labelledby="faq-h">
+  <div class="wrap"><div class="faq">
+    <h2 id="faq-h">{{ title }}</h2>
+    {% for q in items %}
+    <details{% if loop.first %} open{% endif %}>
+      <summary>{{ q.q }}</summary>
+      <div>{{ q.a }}</div>
+    </details>
+    {% endfor %}
+  </div></div>
+</section>
+{% endmacro %}
+
+{% macro related(items, title="صفحات ممكن تفيدك") %}
+<section class="sec sec-mist" aria-labelledby="rel-h">
+  <div class="wrap">
+    <h2 id="rel-h" class="sec-head">{{ title }}</h2>
+    <ul class="rel">
+      {% for r in items %}<li><a href="{{ r.href }}">{{ r.t }}<span>{{ r.d }}</span></a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro trust(brands, more_href="/work/", more_t="شوف سابقة الأعمال") %}
+<section class="sec sec-tight" aria-labelledby="tr-h">
+  <div class="wrap">
+    <h2 id="tr-h">براندات اشتغلنا معاها</h2>
+    <ul class="logos">
+      {% for b in brands %}<li><img src="/assets/img/brands/{{ b.file }}" width="160" height="160" alt="لوجو {{ b.name }}" loading="lazy" decoding="async"></li>{% endfor %}
+    </ul>
+    {% if more_href %}<p class="more"><a href="{{ more_href }}">{{ more_t }}</a></p>{% endif %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro founder() %}
+<section class="sec" aria-labelledby="about-h">
+  <div class="wrap founder">
+    <img src="/assets/img/islam-mohamed.webp" width="360" height="360" alt="إسلام محمد عبد العزيز، مؤسس CTRL Solutions" loading="lazy" decoding="async">
+    <div>
+      <h2 id="about-h">إسلام محمد عبد العزيز</h2>
+      <p class="role">مؤسس CTRL Solutions ومديرها التنفيذي</p>
+      <p>CTRL Solutions شركة مصرية للتسويق والإعلانات. بنشتغل في المواقع والمتاجر والتطبيقات، وفي الإعلانات الممولة على ميتا وتيك توك وجوجل، وفي المحتوى والفيديو.</p>
+      <a href="https://ctrlsolutions-eg.com/ar/">اعرف أكتر عن الشركة</a>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro field(f, goal) %}
+{% set req = ' required' if f.required else '' %}
+{% if f.type == 'select' %}
+<label>{{ f.label }}<select name="{{ f.name }}" data-label="{{ f.msg or f.label }}">
+  {% for o in f.options %}<option{% if o == goal %} selected{% endif %}>{{ o }}</option>{% endfor %}
+</select></label>
+{% elif f.type == 'tel' %}
+<label>{{ f.label }}<input name="{{ f.name }}" type="tel" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" data-label="{{ f.msg or f.label }}" data-kind="phone"></label>
+{% elif f.type == 'url' %}
+<label>{{ f.label }}<input name="{{ f.name }}" type="url" inputmode="url" placeholder="{{ f.placeholder }}" data-label="{{ f.msg or f.label }}" data-empty="{{ f.empty or '' }}" data-kind="url"></label>
+{% else %}
+<label>{{ f.label }}<input name="{{ f.name }}"{{ req }}{% if f.auto %} autocomplete="{{ f.auto }}"{% endif %} placeholder="{{ f.placeholder }}" data-label="{{ f.msg or f.label }}" data-err="{{ f.err or '' }}"></label>
+{% endif %}
+{% endmacro %}
+
+{% macro leadform(title, text, goal="") %}
+<section class="leadsec" id="contact" aria-labelledby="lead-h">
+  <div class="wrap lead-grid">
+    <div>
+      <h2 id="lead-h">{{ title }}</h2>
+      <p>{{ text }}</p>
+      <p class="lead-note">لما تدوس إرسال، الواتساب هيفتح برسالة فيها بياناتك جاهزة، وإنت تبعتها بس.</p>
+    </div>
+    <form class="lform" data-lead data-intro="{{ site.FORM.intro }}" data-src="{{ page.crumb }}" data-value="{{ site.PRICE }}" data-wa="{{ C.WA_USER }}" novalidate>
+      {% for f in site.FORM.fields %}
+      {% if f is mapping %}{{ field(f, goal) }}{% else %}
+      <div class="lrow">{% for x in f %}{{ field(x, goal) }}{% endfor %}</div>
+      {% endif %}
+      {% endfor %}
+      <p class="lerr" role="alert" hidden></p>
+      <button class="btn btn-wa" type="submit">{{ wa_icon }}<span>ابعت على واتساب</span></button>
+    </form>
+  </div>
+</section>
+{% endmacro %}
