@@ -1,0 +1,34 @@
+name: App Store listing (screenshots + app info)
+
+on:
+  push:
+    branches: [ios-app]
+    paths: ["ios/store/**", ".github/workflows/store.yml"]
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: JN9JS8LJ4A
+      ASC_ISSUER_ID: 59d24ccd-b321-429a-a8e0-2c2f2fa96ed0
+    steps:
+      - uses: actions/checkout@v4
+      - name: API key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          OUT="$RUNNER_TEMP/keys/key.p8"
+          python3 - "$OUT" <<'PY'
+          import os, re, sys
+          raw = os.environ.get("ASC_KEY_P8", "")
+          body = re.sub(r"-----(BEGIN|END)[^-]*-----", "", raw)
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+          lines = [body[i:i+64] for i in range(0, len(body), 64)]
+          open(sys.argv[1], "w").write("-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n")
+          PY
+          echo "KEY_PATH=$OUT" >> "$GITHUB_ENV"
+      - run: pip install pyjwt cryptography requests
+      - run: python3 ios/store/asc.py
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
