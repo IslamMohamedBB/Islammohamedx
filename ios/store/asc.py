@@ -12,12 +12,16 @@ def tok():
     return jwt.encode({"iss": ISSUER, "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"}, KEY, algorithm="ES256",
                       headers={"kid": KEY_ID, "typ": "JWT"})
 
+def note(msg):
+    print("::notice::" + msg.replace("\n", " ")[:900])
+
 def call(method, path, body=None, ok=(200, 201, 204)):
     url = path if path.startswith("http") else API + path
     r = requests.request(method, url, headers={"Authorization": "Bearer " + tok(), "Content-Type": "application/json"},
                          data=json.dumps(body) if body is not None else None, timeout=60)
     if r.status_code not in ok:
         print(f"!! {method} {path} -> {r.status_code}: {r.text[:800]}")
+        note(f"ERR {method} {path.split('?')[0]} {r.status_code}: " + " | ".join(e.get("detail", e.get("title", "")) for e in (r.json().get("errors", []) if r.text.startswith("{") else [])))
         return None
     return r.json() if r.text else {}
 
@@ -127,6 +131,29 @@ def attach_build():
     b = bs[0]
     call("PATCH", f"/appStoreVersions/{v['id']}/relationships/build", {"data": {"type": "builds", "id": b["id"]}})
     print("   attached build", b["attributes"]["version"])
+    note("attached build " + b["attributes"]["version"])
+
+def submit():
+    v = current_version()
+    note("version state " + v["attributes"]["appStoreState"] + " " + v["attributes"]["versionString"])
+    if os.environ.get("SUBMIT") != "1": return
+    subs = call("GET", f"/reviewSubmissions?filter[app]={APP_ID}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW,WAITING_FOR_REVIEW,IN_REVIEW,UNRESOLVED_ISSUES")
+    sub = subs["data"][0] if subs and subs.get("data") else None
+    if sub and sub["attributes"]["state"] in ("WAITING_FOR_REVIEW", "IN_REVIEW"):
+        note("already submitted: " + sub["attributes"]["state"]); return
+    if not sub:
+        sub = call("POST", "/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+              "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})
+        if not sub: return
+        sub = sub["data"]
+    items = call("GET", f"/reviewSubmissions/{sub['id']}/items")
+    if not items or not items.get("data"):
+        it = call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
+             "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
+                               "appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
+        if not it: return
+    res = call("PATCH", f"/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"], "attributes": {"submitted": True}}})
+    if res: note("SUBMITTED for review: state " + res["data"]["attributes"]["state"])
 
 step("attach newest build", attach_build)
 step("version metadata", version_meta)
@@ -134,4 +161,5 @@ step("builds", builds)
 step("content rights", content_rights)
 step("app info", app_info)
 if os.environ.get("SKIP_SCREENSHOTS") != "1": step("screenshots", screenshots)
+step("submit", submit)
 print("done")
