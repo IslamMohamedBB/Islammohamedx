@@ -1,0 +1,16 @@
+UGC ARABIA is a two-sided marketplace that connects brands with UGC (user-generated content) video creators in the Arab world. The app UI is in Arabic (English is available from the EN switch in the header).
+
+Native features in the iOS app:
+- Native tab bar (Home, Creators, Campaigns, Community, Messages) with an unread-messages badge
+- Pull to refresh and a native offline screen that retries automatically when the connection returns
+- Native share sheet for creators and campaigns
+- Camera, microphone and photo library access for the live verification selfie, portfolio uploads and voice notes in messages
+- External links open in Safari View Controller or the matching app
+- No third-party ad or analytics trackers run inside the app
+
+Without an account you can browse creators (Creators tab), open a creator profile, browse campaigns (Campaigns tab) and the Community.
+With the demo account: dashboard, messages, applying to a campaign, profile settings.
+
+Sign-in is with email / phone / username and password. Account deletion: Account settings > Delete account (/settings/account#danger).
+
+The app does not sell any digital goods or subscriptions. Brands and creators agree on fees for real-world services (video production) between themselves.

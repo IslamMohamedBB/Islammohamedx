@@ -9,7 +9,7 @@ on:
         default: "1.0.0"
   push:
     branches: [ios-app]
-    paths: ["ios/**", ".github/workflows/ios.yml"]
+    paths: ["ios/**", "!ios/store/**", ".github/workflows/ios.yml"]
 
 jobs:
   build:
