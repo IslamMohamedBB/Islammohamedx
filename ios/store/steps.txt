@@ -1,2 +1,2 @@
-age
-review
+shots
+status
