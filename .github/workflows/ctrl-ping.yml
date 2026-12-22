@@ -1,0 +1,21 @@
+name: CTRL app — runner check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ios-ctrl]
+    paths: [".github/workflows/ctrl-ping.yml"]
+
+jobs:
+  ping:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-26, macos-15-intel, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - run: |
+          sw_vers; uname -m
+          ls -d /Applications/Xcode*.app | tr '\n' ' '; echo
+          xcrun simctl list runtimes | grep -i ios | tail -3
