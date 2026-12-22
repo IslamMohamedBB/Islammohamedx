@@ -1,2 +1,6 @@
-bundle
-whoami
+status
+info
+meta
+age
+review
+status

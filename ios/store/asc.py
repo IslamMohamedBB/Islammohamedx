@@ -189,16 +189,23 @@ def step_age():
         return
     did, attrs = cur["data"]["id"], cur["data"]["attributes"]
     note("AGE current: " + json.dumps(attrs, ensure_ascii=False))
+    booleans = {"gambling", "lootBox", "unrestrictedWebAccess", "seventeenPlus", "parentalControls", "ageAssurance",
+                "userGeneratedContent", "socialMedia", "socialMediaAgeRestricted", "messagingAndChat", "sharedLocation",
+                "advertising", "datingAndRelationships", "healthOrWellnessTopics", "gamblingAndContests"}
+    skip = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"}
     want = {}
     for k, val in attrs.items():
-        if isinstance(val, bool) or val is None and k.startswith(("is", "has")):
+        if k in skip:
+            continue
+        if k in booleans or isinstance(val, bool):
             want[k] = False
         elif isinstance(val, str) or val is None:
-            if k in ("kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"):
-                continue
             want[k] = "NONE"
     for k, val in CFG.get("ageOverrides", {}).items():
         want[k] = val
+    if all(attrs.get(k) == v for k, v in want.items()):
+        note("AGE already set (4+)")
+        return
     r = call("PATCH", f"/ageRatingDeclarations/{did}", {"data": {"type": "ageRatingDeclarations", "id": did, "attributes": want}})
     note("AGE set: " + ("ok" if r else "failed"))
 

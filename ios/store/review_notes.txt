@@ -1,0 +1,11 @@
+CTRL Solutions is a digital marketing agency in Egypt. This is a native SwiftUI app (no web views) with the agency's full catalog of work plus tools for small business owners.
+
+No account is needed. Things to try:
+- Work tab: browse the projects by type (websites, apps, systems, our products), use search, open any project for its screenshots (tap the image to zoom), save it with the heart (Saved filter), share it, or open the live site.
+- Results tab: numbers from Meta Ads Manager and Business Suite, case studies, and full-size screenshots you can zoom into.
+- Calculator tab: a cash-on-delivery profit calculator. Change any number to see net profit per 100 orders, the highest CPA you can pay and the break-even ROAS.
+- Contact tab: fill in the short brief and tap "Send on WhatsApp". It opens WhatsApp (or wa.me in Safari) with the message ready; nothing is sent by the app itself.
+
+Language: the app follows the device language. The EN / ع button at the top switches between English and Arabic at any time.
+Content: the app ships with a copy of the catalog (works offline) and refreshes it from https://ctrlsolutions-eg.com/app/works.json.
+No sign-in, no in-app purchases, no ads, no tracking, no data collection. Client names and logos appear as references to work the agency delivered, as on the agency's website.
