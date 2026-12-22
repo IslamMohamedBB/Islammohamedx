@@ -12,6 +12,8 @@ Runs the steps listed in ios/store/steps.txt, in order, one per line:
   shots    screenshots per language from ios/store/screenshots/<ar|en>/*.png (6.9" class, 1290x2796)
   attach   attach the newest VALID build to the version
   submit   send the version to App Review
+A manual run (workflow_dispatch) can pass its own list in the STEPS env var (comma separated); it then
+replaces steps.txt, so a status check never re-runs submit.
 Results are printed and also written as ::notice:: annotations.
 """
 import glob, hashlib, json, os, sys, time
@@ -105,6 +107,10 @@ def step_status():
     for b in (bs or {}).get("data", []):
         at = b["attributes"]
         note(f"BUILD {at['version']} {at['processingState']} uploaded {at.get('uploadedDate')}")
+    subs = call("GET", f"/reviewSubmissions?filter[app]={a['id']}&filter[platform]=IOS&limit=5")
+    for s in (subs or {}).get("data", []):
+        at = s["attributes"]
+        note(f"REVIEW submission {at.get('state')} submitted {at.get('submittedDate')}")
 
 
 def step_info():
@@ -329,7 +335,11 @@ def step_submit():
 STEPS = {k[5:]: v for k, v in globals().items() if k.startswith("step_")}
 
 if __name__ == "__main__":
-    wanted = [l.strip() for l in open(os.path.join(HERE, "steps.txt")) if l.strip() and not l.startswith("#")]
+    override = os.environ.get("STEPS", "").strip()
+    if override:
+        wanted = [s.strip() for s in override.replace("\n", ",").split(",") if s.strip()]
+    else:
+        wanted = [l.strip() for l in open(os.path.join(HERE, "steps.txt")) if l.strip() and not l.startswith("#")]
     for name in wanted:
         print(f"== {name}", flush=True)
         try:

@@ -4,6 +4,12 @@ on:
   push:
     branches: [ios-ctrl]
     paths: ["ios/store/**", ".github/workflows/ctrl-store.yml"]
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "Steps to run instead of steps.txt (comma separated), e.g. status"
+        required: false
+        default: "status"
 
 concurrency:
   group: ctrl-store
@@ -36,5 +42,7 @@ jobs:
           echo "KEY_PATH=$OUT" >> "$GITHUB_ENV"
       - run: pip install -q pyjwt cryptography requests
       - run: python3 ios/store/asc.py
+        env:
+          STEPS: ${{ inputs.steps }}
       - if: always()
         run: rm -rf "$RUNNER_TEMP/keys"
