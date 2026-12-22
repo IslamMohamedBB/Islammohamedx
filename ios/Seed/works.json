@@ -1,0 +1,2368 @@
+{
+ "version": 1,
+ "generated": "2026-12-22T15:26:33Z",
+ "base": "https://ctrlsolutions-eg.com",
+ "whatsapp": "islammohamedx",
+ "hero": {
+  "title": {
+   "en": "We turn attention into action.",
+   "ar": "بنحوّل الانتباه لفعل."
+  },
+  "sub": {
+   "en": "A digital marketing agency in Egypt for ads, content, video, online stores and creators. One team, one goal: real orders.",
+   "ar": "شركة تسويق إلكتروني في مصر: إعلانات، محتوى، فيديو، متاجر أونلاين وصنّاع محتوى. فريق واحد وهدف واحد: أوردرات حقيقية."
+  }
+ },
+ "sections": [
+  {
+   "id": "site",
+   "title": {
+    "en": "Websites and online stores",
+    "ar": "مواقع ومتاجر أونلاين"
+   },
+   "sub": {
+    "en": "Shopify, Wuilt and fully custom builds.",
+    "ar": "شوبيفاي ووُلت وبرمجة خاصة بالكامل."
+   },
+   "tab": {
+    "en": "Websites",
+    "ar": "مواقع ومتاجر"
+   }
+  },
+  {
+   "id": "app",
+   "title": {
+    "en": "iPhone and Android apps",
+    "ar": "تطبيقات آيفون وأندرويد"
+   },
+   "sub": {
+    "en": "Store, booking, learning and loyalty apps we built.",
+    "ar": "تطبيقات متاجر وحجوزات وتعليم وولاء عملناها."
+   },
+   "tab": {
+    "en": "Apps",
+    "ar": "تطبيقات"
+   }
+  },
+  {
+   "id": "system",
+   "title": {
+    "en": "Systems and call platforms",
+    "ar": "أنظمة ومنصات مكالمات"
+   },
+   "sub": {
+    "en": "Cashier, ERP, clinic and call systems that run real businesses every day.",
+    "ar": "أنظمة كاشير وERP وعيادات ومكالمات بتشغّل بيزنس حقيقي كل يوم."
+   },
+   "tab": {
+    "en": "Systems",
+    "ar": "أنظمة"
+   }
+  },
+  {
+   "id": "product",
+   "title": {
+    "en": "Built by CTRL",
+    "ar": "من صنع CTRL"
+   },
+   "sub": {
+    "en": "Our own products, built from what our clients needed.",
+    "ar": "منتجات بنيناها بنفسنا، من احتياجات عملائنا."
+   },
+   "tab": {
+    "en": "Our products",
+    "ar": "منتجاتنا"
+   }
+  },
+  {
+   "id": "studio",
+   "title": {
+    "en": "Latest from the studio",
+    "ar": "أحدث شغلنا"
+   },
+   "sub": {
+    "en": "Launches, redesigns and campaigns, as posted on Instagram.",
+    "ar": "إطلاقات وإعادة تصميم وحملات، زي ما نزلت على إنستجرام."
+   },
+   "tab": {
+    "en": "Latest from the studio",
+    "ar": "أحدث شغلنا"
+   }
+  }
+ ],
+ "works": [
+  {
+   "id": "site-emma-spa",
+   "kind": "site",
+   "name": {
+    "en": "Emma's Spa & Nail Salon",
+    "ar": "Emma's Spa & Nail Salon"
+   },
+   "type": {
+    "en": "Custom build",
+    "ar": "برمجة خاصة"
+   },
+   "desc": {
+    "en": "Bilingual website for a ladies' spa and nail salon in Sheikh Zayed, with online booking, a full price list and packages.",
+    "ar": "موقع باللغتين لسبا وصالون أظافر للسيدات في الشيخ زايد، فيه حجز أونلاين وقائمة أسعار كاملة وباكدجات."
+   },
+   "logo": "/assets/brands/emma-spa.webp",
+   "link": "https://emmaspaegypt.com",
+   "linkLabel": "emmaspaegypt.com",
+   "image": "/assets/work/emma-spa-site.w.webp",
+   "imageW": 720,
+   "imageH": 960
+  },
+  {
+   "id": "site-a2z",
+   "kind": "site",
+   "name": {
+    "en": "A2Z Perfumes",
+    "ar": "A2Z Perfumes"
+   },
+   "type": {
+    "en": "Shopify",
+    "ar": "شوبيفاي"
+   },
+   "desc": {
+    "en": "Shopify store from strategy and visual direction to launch, plus a cloud ERP.",
+    "ar": "متجر شوبيفاي من الاستراتيجية والهوية لحد الإطلاق، ونظام ERP سحابي."
+   },
+   "logo": "/assets/brands/a2z.webp",
+   "link": "https://a2zperfumes.com",
+   "linkLabel": "a2zperfumes.com",
+   "image": "/assets/work/a2z-launch.w.webp",
+   "imageW": 720,
+   "imageH": 960
+  },
+  {
+   "id": "site-lavie",
+   "kind": "site",
+   "name": {
+    "en": "Lavie Perfumes",
+    "ar": "Lavie Perfumes"
+   },
+   "type": {
+    "en": "Shopify",
+    "ar": "شوبيفاي"
+   },
+   "desc": {
+    "en": "Luxury redesign, a COD order flow, and a custom ERP and POS for the shop.",
+    "ar": "إعادة تصميم فاخرة، فورم طلب عند الاستلام، ونظام ERP وPOS للمحل."
+   },
+   "logo": "/assets/brands/lavie.webp",
+   "link": "https://lavieperfumes.com",
+   "linkLabel": "lavieperfumes.com",
+   "image": "/assets/work/lavie-redesign.w.webp",
+   "imageW": 720,
+   "imageH": 960
+  },
+  {
+   "id": "site-zan2t",
+   "kind": "site",
+   "name": {
+    "en": "Zan2t Satat",
+    "ar": "Zan2t Satat"
+   },
+   "type": {
+    "en": "Shopify",
+    "ar": "شوبيفاي"
+   },
+   "desc": {
+    "en": "Shopify launch for an original perfumes and cosmetics retailer in Heliopolis.",
+    "ar": "إطلاق متجر شوبيفاي لبراند عطور ومستحضرات أصلية في مصر الجديدة."
+   },
+   "logo": "/assets/brands/zan2t.webp",
+   "link": "https://zan2tstat.com",
+   "linkLabel": "zan2tstat.com"
+  },
+  {
+   "id": "site-dd-perfumes",
+   "kind": "site",
+   "name": {
+    "en": "DD Perfumes Store",
+    "ar": "DD Perfumes Store"
+   },
+   "type": {
+    "en": "Wuilt",
+    "ar": "وُلت"
+   },
+   "desc": {
+    "en": "Online store, a full content upgrade and rebrand, and the multi-branch ERP that runs the company.",
+    "ar": "متجر أونلاين، تطوير المحتوى والريبراند، ونظام ERP بيدير فروع الشركة."
+   },
+   "logo": "/assets/brands/dd-perfumes.webp",
+   "link": "https://ddperfume.com",
+   "linkLabel": "ddperfume.com"
+  },
+  {
+   "id": "site-turkish",
+   "kind": "site",
+   "name": {
+    "en": "Turkish Perfumes",
+    "ar": "Turkish Perfumes"
+   },
+   "type": {
+    "en": "Shopify",
+    "ar": "شوبيفاي"
+   },
+   "desc": {
+    "en": "Stores on Shopify and Wuilt, plus an Android shopping app.",
+    "ar": "متاجر على شوبيفاي ووُلت، وتطبيق أندرويد للتسوق."
+   },
+   "logo": "/assets/brands/turkish.webp",
+   "link": "https://turkishfragrances.com",
+   "linkLabel": "turkishperfumes.com"
+  },
+  {
+   "id": "site-sama",
+   "kind": "site",
+   "name": {
+    "en": "Sama Perfumes",
+    "ar": "Sama Perfumes"
+   },
+   "type": {
+    "en": "Shopify",
+    "ar": "شوبيفاي"
+   },
+   "desc": {
+    "en": "Shopify store with its own identity and a cash-on-delivery form.",
+    "ar": "متجر شوبيفاي بهوية خاصة وفورم طلب عند الاستلام."
+   },
+   "logo": "/assets/brands/sama.webp",
+   "link": "https://sammaperfumes.com",
+   "linkLabel": "sammaperfumes.com"
+  },
+  {
+   "id": "site-roza",
+   "kind": "site",
+   "name": {
+    "en": "Roza Perfumes",
+    "ar": "Roza Perfumes"
+   },
+   "type": {
+    "en": "Shopify",
+    "ar": "شوبيفاي"
+   },
+   "desc": {
+    "en": "Shopify store design, payments setup and launch.",
+    "ar": "تصميم متجر شوبيفاي، ضبط طرق الدفع والإطلاق."
+   },
+   "logo": "/assets/brands/roza.webp",
+   "link": "https://rozaperfumes.com",
+   "linkLabel": "rozaperfumes.com"
+  },
+  {
+   "id": "site-evika",
+   "kind": "site",
+   "name": {
+    "en": "Evika Store",
+    "ar": "Evika Store"
+   },
+   "type": {
+    "en": "Wuilt",
+    "ar": "وُلت"
+   },
+   "desc": {
+    "en": "Luxury perfume store with clean categories and detailed product pages.",
+    "ar": "متجر عطور فاخر بأقسام واضحة وصفحات منتجات مفصلة."
+   },
+   "logo": "/assets/brands/evika.webp",
+   "link": "https://evikastore.com",
+   "linkLabel": "evikastore.com",
+   "image": "/assets/work/evika-site.w.webp",
+   "imageW": 720,
+   "imageH": 960
+  },
+  {
+   "id": "site-prizero",
+   "kind": "site",
+   "name": {
+    "en": "PRIZERO Electronics",
+    "ar": "PRIZERO Electronics"
+   },
+   "type": {
+    "en": "Custom build",
+    "ar": "برمجة خاصة"
+   },
+   "desc": {
+    "en": "Custom store and admin dashboard for imported laptops, with Bosta shipping, Paymob payments and landing pages.",
+    "ar": "متجر ولوحة تحكم مخصصة للابتوبات المستوردة، مع شحن بوسطة ودفع Paymob وصفحات هبوط."
+   },
+   "logo": "/assets/brands/prizero.webp",
+   "link": "https://prizero.net",
+   "linkLabel": "prizero.net",
+   "image": "/assets/work/prizero-site.w.webp",
+   "imageW": 720,
+   "imageH": 960
+  },
+  {
+   "id": "site-halim",
+   "kind": "site",
+   "name": {
+    "en": "Halim Group",
+    "ar": "حليم جروب للعطور"
+   },
+   "type": {
+    "en": "Custom build",
+    "ar": "برمجة خاصة"
+   },
+   "desc": {
+    "en": "Website for an importer of fragrance oils and perfume glass.",
+    "ar": "موقع لمستورد زيوت عطرية وزجاج عطور."
+   },
+   "logo": "/assets/brands/halim.webp",
+   "link": "https://halimperfumes.com",
+   "linkLabel": "halimperfumes.com"
+  },
+  {
+   "id": "site-rg-originals",
+   "kind": "site",
+   "name": {
+    "en": "R&G Original Brands",
+    "ar": "R&G Original Brands"
+   },
+   "type": {
+    "en": "Custom build",
+    "ar": "برمجة خاصة"
+   },
+   "desc": {
+    "en": "Original sneakers and apparel retailer: size finder plus its Maadi, New Cairo and Sheikh Zayed branches.",
+    "ar": "براند جزم وملابس أصلية: بحث بالمقاس وفروع المعادي والتجمع والشيخ زايد."
+   },
+   "logo": "/assets/brands/rg-originals.webp",
+   "link": "https://rg.ctrlbiohub.com",
+   "linkLabel": "rg.ctrlbiohub.com"
+  },
+  {
+   "id": "site-perfume-club",
+   "kind": "site",
+   "name": {
+    "en": "Perfume Club",
+    "ar": "Perfume Club"
+   },
+   "type": {
+    "en": "Wuilt",
+    "ar": "وُلت"
+   },
+   "desc": {
+    "en": "E-commerce website for a perfume retailer.",
+    "ar": "موقع تجارة إلكترونية لبراند عطور."
+   },
+   "logo": "/assets/brands/perfume-club.webp"
+  },
+  {
+   "id": "site-elfateh",
+   "kind": "site",
+   "name": {
+    "en": "ELFATEH",
+    "ar": "الفاتح"
+   },
+   "type": {
+    "en": "Custom build",
+    "ar": "برمجة خاصة"
+   },
+   "desc": {
+    "en": "Website for a computer and laptop services company.",
+    "ar": "موقع لشركة خدمات كمبيوتر ولابتوب."
+   },
+   "logo": "/assets/brands/elfateh.webp"
+  },
+  {
+   "id": "site-murasaki",
+   "kind": "site",
+   "name": {
+    "en": "Murasaki Store",
+    "ar": "Murasaki Store"
+   },
+   "type": {
+    "en": "Custom build",
+    "ar": "برمجة خاصة"
+   },
+   "desc": {
+    "en": "E-commerce website for an anime-inspired streetwear store.",
+    "ar": "موقع تجارة إلكترونية لبراند ملابس مستوحاة من الأنمي."
+   },
+   "logo": "/assets/brands/murasaki.webp",
+   "linkLabel": "murasakistore.com"
+  },
+  {
+   "id": "site-perfumes-house",
+   "kind": "site",
+   "name": {
+    "en": "Perfumes House",
+    "ar": "Perfumes House"
+   },
+   "type": {
+    "en": "Shopify",
+    "ar": "شوبيفاي"
+   },
+   "desc": {
+    "en": "Shopify store, speed and conversion audit, and Meta ads.",
+    "ar": "متجر شوبيفاي، تحسين السرعة ونسب التحويل، وإعلانات ميتا."
+   },
+   "logo": "/assets/brands/perfumes-house.webp",
+   "linkLabel": "perfumes-house.net"
+  },
+  {
+   "id": "site-tibah-perfumes",
+   "kind": "site",
+   "name": {
+    "en": "Tibah Perfumes",
+    "ar": "Tibah Perfumes"
+   },
+   "type": {
+    "en": "Wuilt",
+    "ar": "وُلت"
+   },
+   "desc": {
+    "en": "Online perfume store.",
+    "ar": "متجر عطور أونلاين."
+   },
+   "logo": null,
+   "mono": "Tibah Perfumes",
+   "linkLabel": "tibahperfumes.com"
+  },
+  {
+   "id": "app-hassan-negma",
+   "kind": "app",
+   "name": {
+    "en": "Hassan Negma",
+    "ar": "Hassan Negma"
+   },
+   "type": {
+    "en": "Barbershop chain app",
+    "ar": "تطبيق سلسلة صالونات"
+   },
+   "desc": {
+    "en": "Book a cut at any branch, join the academy's live sessions and courses, and pay for a course on WhatsApp or by transfer.",
+    "ar": "احجز قصّتك في أي فرع، وتابع لايفات وكورسات الأكاديمية، وادفع تمن الكورس على واتساب أو بالتحويل."
+   },
+   "logo": "/assets/brands/hassan-negma.webp",
+   "image": "/assets/apps/hassan-negma.w.webp",
+   "imageW": 440,
+   "imageH": 955,
+   "platforms": [
+    {
+     "en": "iPhone",
+     "ar": "آيفون"
+    },
+    {
+     "en": "Android",
+     "ar": "أندرويد"
+    }
+   ]
+  },
+  {
+   "id": "app-dd-perfumes",
+   "kind": "app",
+   "name": {
+    "en": "DD Perfumes Store",
+    "ar": "DD Perfumes Store"
+   },
+   "type": {
+    "en": "Perfume store app",
+    "ar": "تطبيق متجر عطور"
+   },
+   "desc": {
+    "en": "Shopping app for a perfume chain with 8+ branches in Egypt: the full catalogue, the 2+1 offer and the nearest branch.",
+    "ar": "تطبيق تسوق لسلسلة عطور ليها أكتر من 8 فروع في مصر: كل العطور، عرض 2+1 وأقرب فرع ليك."
+   },
+   "logo": "/assets/brands/dd-perfumes.webp",
+   "image": "/assets/apps/dd-perfumes.w.webp",
+   "imageW": 440,
+   "imageH": 956,
+   "platforms": [
+    {
+     "en": "iPhone",
+     "ar": "آيفون"
+    },
+    {
+     "en": "Android",
+     "ar": "أندرويد"
+    }
+   ],
+   "store": "https://play.google.com/store/apps/details?id=com.ctrlsolutions.ddperfumes"
+  },
+  {
+   "id": "app-vip-egypt",
+   "kind": "app",
+   "name": {
+    "en": "VIP EGYPT",
+    "ar": "VIP EGYPT"
+   },
+   "type": {
+    "en": "Luxury bookings app",
+    "ar": "تطبيق حجوزات فاخرة"
+   },
+   "desc": {
+    "en": "Bookings for cars, chalets, real estate and airport service, with live availability and every booking landing on the dashboard instantly.",
+    "ar": "حجوزات عربيات وشاليهات وعقارات وخدمة المطار، بتوفّر لحظي وكل حجز بيوصل لوحة التحكم فورًا."
+   },
+   "logo": "/assets/brands/vip-egypt.webp",
+   "image": "/assets/apps/vip-egypt.w.webp",
+   "imageW": 440,
+   "imageH": 954,
+   "platforms": [
+    {
+     "en": "iPhone",
+     "ar": "آيفون"
+    }
+   ]
+  },
+  {
+   "id": "app-turkish",
+   "kind": "app",
+   "name": {
+    "en": "Turkish Perfumes",
+    "ar": "Turkish Perfumes"
+   },
+   "type": {
+    "en": "Perfume store app",
+    "ar": "تطبيق متجر عطور"
+   },
+   "desc": {
+    "en": "Perfumes imported from Turkey for men and women, with cash on delivery.",
+    "ar": "عطور مستوردة من تركيا للرجالي والحريمي، والدفع عند الاستلام."
+   },
+   "logo": "/assets/brands/turkish.webp",
+   "image": "/assets/apps/turkish.w.webp",
+   "imageW": 440,
+   "imageH": 781,
+   "platforms": [
+    {
+     "en": "Android",
+     "ar": "أندرويد"
+    }
+   ],
+   "store": "https://play.google.com/store/apps/details?id=com.turkishfragrances.store"
+  },
+  {
+   "id": "app-cafe-668",
+   "kind": "app",
+   "name": {
+    "en": "668 Cafe",
+    "ar": "668 Cafe"
+   },
+   "type": {
+    "en": "Café loyalty app",
+    "ar": "تطبيق ولاء لكافيه"
+   },
+   "desc": {
+    "en": "Points on every order, rewards, offers and the nearest branch.",
+    "ar": "نقاط على كل أوردر، مكافآت وعروض وأقرب فرع."
+   },
+   "logo": "/assets/brands/cafe-668.webp",
+   "image": "/assets/apps/cafe-668.w.webp",
+   "imageW": 440,
+   "imageH": 952,
+   "platforms": [
+    {
+     "en": "iPhone",
+     "ar": "آيفون"
+    }
+   ]
+  },
+  {
+   "id": "app-fabrx",
+   "kind": "app",
+   "name": {
+    "en": "Fabrx",
+    "ar": "Fabrx"
+   },
+   "type": {
+    "en": "Clothing manufacturing marketplace",
+    "ar": "منصة لتصنيع الملابس"
+   },
+   "desc": {
+    "en": "Connects clothing factories, suppliers and buyers: discover products, contact factories and manage production requests.",
+    "ar": "بتوصّل مصانع الملابس بالموردين والمشترين: اكتشف المنتجات، كلّم المصانع وتابع طلبات الإنتاج."
+   },
+   "logo": "/assets/brands/fabrx.webp",
+   "image": "/assets/apps/fabrx.w.webp",
+   "imageW": 440,
+   "imageH": 952,
+   "platforms": [
+    {
+     "en": "iPhone",
+     "ar": "آيفون"
+    }
+   ]
+  },
+  {
+   "id": "app-shadow-teacher",
+   "kind": "app",
+   "name": {
+    "en": "Shadow Teacher",
+    "ar": "Shadow Teacher"
+   },
+   "type": {
+    "en": "Student learning app",
+    "ar": "تطبيق تعليمي للطلبة"
+   },
+   "desc": {
+    "en": "Students log in, open the subjects for their academic year and watch lectures. Shadow Academy on Google Play.",
+    "ar": "الطالب بيسجّل دخوله، يفتح مواد سنته الدراسية ويتفرج على المحاضرات. اسمه Shadow Academy على Google Play."
+   },
+   "logo": "/assets/brands/shadow-teacher.webp",
+   "image": "/assets/apps/shadow-teacher.w.webp",
+   "imageW": 440,
+   "imageH": 952,
+   "platforms": [
+    {
+     "en": "iPhone",
+     "ar": "آيفون"
+    },
+    {
+     "en": "Android",
+     "ar": "أندرويد"
+    }
+   ]
+  },
+  {
+   "id": "app-prizero",
+   "kind": "app",
+   "name": {
+    "en": "PRIZERO",
+    "ar": "PRIZERO"
+   },
+   "type": {
+    "en": "Laptop store app",
+    "ar": "تطبيق متجر لابتوبات"
+   },
+   "desc": {
+    "en": "Imported Grade A laptops, each one fully tested before it ships.",
+    "ar": "لابتوبات استيراد Grade A، كل جهاز بيتختبر بالكامل قبل ما يتشحن."
+   },
+   "logo": "/assets/brands/prizero.webp",
+   "image": "/assets/apps/prizero.w.webp",
+   "imageW": 440,
+   "imageH": 952,
+   "platforms": [
+    {
+     "en": "Android",
+     "ar": "أندرويد"
+    }
+   ],
+   "store": "https://play.google.com/store/apps/details?id=net.prizero.app"
+  },
+  {
+   "id": "app-seava-owner",
+   "kind": "app",
+   "name": {
+    "en": "Seava Owner",
+    "ar": "Seava Owner"
+   },
+   "type": {
+    "en": "Chalet owners app",
+    "ar": "تطبيق لأصحاب الشاليهات"
+   },
+   "desc": {
+    "en": "For chalet owners on Seava: listings, bookings and earnings in one place.",
+    "ar": "لأصحاب الشاليهات على Seava: الشاليهات والحجوزات والأرباح في مكان واحد."
+   },
+   "logo": "/assets/brands/seava.webp",
+   "image": "/assets/apps/seava-owner.w.webp",
+   "imageW": 440,
+   "imageH": 952,
+   "platforms": [
+    {
+     "en": "iPhone",
+     "ar": "آيفون"
+    }
+   ]
+  },
+  {
+   "id": "app-allen-travel",
+   "kind": "app",
+   "name": {
+    "en": "Allen Travel",
+    "ar": "Allen Travel"
+   },
+   "type": {
+    "en": "Trips app",
+    "ar": "تطبيق رحلات"
+   },
+   "desc": {
+    "en": "Browse available trips, book the one that suits you and follow your bookings from your account.",
+    "ar": "تصفّح الرحلات المتاحة، احجز اللي يناسبك وتابع حجوزاتك من حسابك."
+   },
+   "logo": "/assets/brands/allen-travel.webp",
+   "image": "/assets/apps/allen-travel.w.webp",
+   "imageW": 440,
+   "imageH": 954,
+   "platforms": [
+    {
+     "en": "Android",
+     "ar": "أندرويد"
+    }
+   ]
+  },
+  {
+   "id": "system-dd-store",
+   "kind": "system",
+   "name": {
+    "en": "DD STORE",
+    "ar": "DD STORE"
+   },
+   "type": {
+    "en": "Multi-branch ERP and POS",
+    "ar": "ERP وكاشير لعدة فروع"
+   },
+   "desc": {
+    "en": "Wholesale and retail, permanent barcodes, manufacturing, attendance with photos and daily Telegram reports.",
+    "ar": "جملة وقطاعي، باركود ثابت، تصنيع، حضور وانصراف بالصور وتقارير يومية على تيليجرام."
+   },
+   "logo": "/assets/brands/dd-store.webp",
+   "tags": [
+    {
+     "en": "ERP",
+     "ar": "ERP"
+    },
+    {
+     "en": "POS",
+     "ar": "POS"
+    },
+    {
+     "en": "Telegram",
+     "ar": "Telegram"
+    }
+   ],
+   "image": "/assets/brands/dd-store.webp",
+   "imageW": 160,
+   "imageH": 160
+  },
+  {
+   "id": "system-medcenter",
+   "kind": "system",
+   "name": {
+    "en": "MedCenter",
+    "ar": "MedCenter"
+   },
+   "type": {
+    "en": "Clinic management system",
+    "ar": "نظام إدارة عيادات"
+   },
+   "desc": {
+    "en": "Runs a clinic centre end to end: booking and reception, medical records, lab and radiology, accounts, insurance and inventory, plus a patient portal.",
+    "ar": "بيشغّل المركز الطبي من الأول للآخر: الحجز والاستقبال، الملف الطبي والمعمل والأشعة، الحسابات والتأمين والمخزن، وبوابة للمريض."
+   },
+   "logo": null,
+   "tags": [
+    {
+     "en": "Node.js",
+     "ar": "Node.js"
+    },
+    {
+     "en": "SQLite",
+     "ar": "SQLite"
+    },
+    {
+     "en": "HL7",
+     "ar": "HL7"
+    }
+   ],
+   "mono": "MC",
+   "image": "/assets/systems/medcenter.w.webp",
+   "imageW": 960,
+   "imageH": 599
+  },
+  {
+   "id": "system-green-pharmacy",
+   "kind": "system",
+   "name": {
+    "en": "Green Pharmacy",
+    "ar": "Green Pharmacy"
+   },
+   "type": {
+    "en": "Pharmacy voice agent",
+    "ar": "وكيل صوتي لصيدلية"
+   },
+   "desc": {
+    "en": "Answers calls in Egyptian Arabic, logs every result with a transcript and a summary, and runs outbound campaigns.",
+    "ar": "بيرد على المكالمات باللهجة المصري، ويسجّل نتيجة كل مكالمة بنص وملخص، وبيعمل حملات اتصال."
+   },
+   "logo": "/assets/brands/green-pharmacy.webp",
+   "tags": [
+    {
+     "en": "Calls",
+     "ar": "مكالمات"
+    },
+    {
+     "en": "Asterisk",
+     "ar": "Asterisk"
+    },
+    {
+     "en": "SIP",
+     "ar": "SIP"
+    },
+    {
+     "en": "Node.js",
+     "ar": "Node.js"
+    }
+   ],
+   "image": "/assets/systems/green-pharmacy.w.webp",
+   "imageW": 960,
+   "imageH": 359
+  },
+  {
+   "id": "system-lavie",
+   "kind": "system",
+   "name": {
+    "en": "Lavie ERP",
+    "ar": "Lavie ERP"
+   },
+   "type": {
+    "en": "Shop cashier system",
+    "ar": "نظام كاشير لمحل"
+   },
+   "desc": {
+    "en": "Cashier permissions, WhatsApp invoices, merchant debts and a live Telegram alert for every sale.",
+    "ar": "كاشير بصلاحيات، فواتير على واتساب، مديونيات التجار وإشعار تيليجرام لحظي مع كل بيعة."
+   },
+   "logo": "/assets/brands/lavie.webp",
+   "tags": [
+    {
+     "en": "POS",
+     "ar": "POS"
+    },
+    {
+     "en": "WhatsApp",
+     "ar": "WhatsApp"
+    },
+    {
+     "en": "Telegram",
+     "ar": "Telegram"
+    }
+   ],
+   "image": "/assets/systems/lavie.w.webp",
+   "imageW": 960,
+   "imageH": 599
+  },
+  {
+   "id": "system-hn-branches",
+   "kind": "system",
+   "name": {
+    "en": "Hassan Negma Branches",
+    "ar": "Hassan Negma Branches"
+   },
+   "type": {
+    "en": "Branches and cashier system",
+    "ar": "نظام فروع وكاشير"
+   },
+   "desc": {
+    "en": "A Windows till app that opens only on registered devices, plus a web system where management follows every branch.",
+    "ar": "برنامج كاشير على ويندوز بيفتح على الأجهزة المسجلة بس، ونظام ويب الإدارة بتتابع منه كل الفروع."
+   },
+   "logo": "/assets/brands/hassan-negma.webp",
+   "tags": [
+    {
+     "en": "Electron",
+     "ar": "Electron"
+    },
+    {
+     "en": "PHP 8",
+     "ar": "PHP 8"
+    },
+    {
+     "en": "Web",
+     "ar": "Web"
+    }
+   ],
+   "image": "/assets/systems/hn-branches.w.webp",
+   "imageW": 960,
+   "imageH": 720
+  },
+  {
+   "id": "system-call-qa",
+   "kind": "system",
+   "name": {
+    "en": "Call QA",
+    "ar": "Call QA"
+   },
+   "type": {
+    "en": "Call quality review",
+    "ar": "مراجعة جودة المكالمات"
+   },
+   "desc": {
+    "en": "Upload call recordings, they turn into text, and every call is scored item by item against your QA form.",
+    "ar": "ارفع تسجيلات المكالمات، تتحول لنص، وكل مكالمة بتتقيّم بند بند على فورم الجودة بتاعك."
+   },
+   "logo": "/assets/brands/call-qa.webp",
+   "tags": [
+    {
+     "en": "Calls",
+     "ar": "مكالمات"
+    },
+    {
+     "en": "Node.js",
+     "ar": "Node.js"
+    },
+    {
+     "en": "Excel",
+     "ar": "Excel"
+    },
+    {
+     "en": "Google Sheets",
+     "ar": "Google Sheets"
+    }
+   ],
+   "image": "/assets/systems/call-qa.w.webp",
+   "imageW": 960,
+   "imageH": 599
+  },
+  {
+   "id": "system-euro-brands",
+   "kind": "system",
+   "name": {
+    "en": "Euro Brands POS",
+    "ar": "Euro Brands POS"
+   },
+   "type": {
+    "en": "Clothing store cashier",
+    "ar": "كاشير لمحل ملابس"
+   },
+   "desc": {
+    "en": "Two-branch clothing store: size variants, automatic barcodes, stock per branch and returns.",
+    "ar": "محل ملابس بفرعين: مقاسات، باركود أوتوماتيك، مخزون لكل فرع ومرتجعات."
+   },
+   "logo": "/assets/brands/euro-brands.webp",
+   "tags": [
+    {
+     "en": "POS",
+     "ar": "POS"
+    },
+    {
+     "en": "Barcodes",
+     "ar": "Barcodes"
+    },
+    {
+     "en": "Two branches",
+     "ar": "Two branches"
+    }
+   ],
+   "image": "/assets/systems/euro-brands.w.webp",
+   "imageW": 960,
+   "imageH": 515
+  },
+  {
+   "id": "system-property-platform",
+   "kind": "system",
+   "name": {
+    "en": "Property platform",
+    "ar": "منصة عقارات"
+   },
+   "type": {
+    "en": "Real-estate brokerage system",
+    "ar": "نظام وساطة عقارية"
+   },
+   "desc": {
+    "en": "Listings with photos and maps, broker accounts, viewings on a calendar, client follow-ups, deals and commission.",
+    "ar": "عقارات بالصور والخرايط، حسابات للسماسرة، معاينات على التقويم، متابعة العملاء والصفقات والعمولات."
+   },
+   "logo": "/assets/brands/property-platform.webp",
+   "tags": [
+    {
+     "en": "PHP",
+     "ar": "PHP"
+    },
+    {
+     "en": "MySQL",
+     "ar": "MySQL"
+    },
+    {
+     "en": "PWA",
+     "ar": "PWA"
+    }
+   ],
+   "image": "/assets/systems/property-platform.w.webp",
+   "imageW": 960,
+   "imageH": 599
+  },
+  {
+   "id": "system-kims",
+   "kind": "system",
+   "name": {
+    "en": "Kims",
+    "ar": "Kims"
+   },
+   "type": {
+    "en": "Restaurant order pager",
+    "ar": "نداء أوردرات لمطعم"
+   },
+   "desc": {
+    "en": "Customers scan a QR code and their phone rings the moment the order is ready, with a kitchen board and a pickup display.",
+    "ar": "العميل يعمل سكان لـ QR وموبايله يرن أول ما الأوردر يجهز، ومعاه شاشة للمطبخ وشاشة للاستلام."
+   },
+   "logo": "/assets/brands/kims.webp",
+   "tags": [
+    {
+     "en": "Express",
+     "ar": "Express"
+    },
+    {
+     "en": "Socket.io",
+     "ar": "Socket.io"
+    },
+    {
+     "en": "Web Push",
+     "ar": "Web Push"
+    }
+   ],
+   "image": "/assets/systems/kims.w.webp",
+   "imageW": 745,
+   "imageH": 315
+  },
+  {
+   "id": "system-davinci",
+   "kind": "system",
+   "name": {
+    "en": "Da Vinci Art Academy",
+    "ar": "Da Vinci Art Academy"
+   },
+   "type": {
+    "en": "Academy management system",
+    "ar": "نظام إدارة أكاديمية"
+   },
+   "desc": {
+    "en": "Students, attendance, course capacity, certificates, accounts and complaints, on phone and desktop.",
+    "ar": "الطلبة والحضور وسعة الكورسات والشهادات والحسابات والشكاوى، على الموبايل والكمبيوتر."
+   },
+   "logo": "/assets/brands/davinci.webp",
+   "tags": [
+    {
+     "en": "PHP",
+     "ar": "PHP"
+    },
+    {
+     "en": "MySQL",
+     "ar": "MySQL"
+    }
+   ],
+   "image": "/assets/systems/davinci.w.webp",
+   "imageW": 960,
+   "imageH": 437
+  },
+  {
+   "id": "system-manar-fashion",
+   "kind": "system",
+   "name": {
+    "en": "Manar Fashion",
+    "ar": "Manar Fashion"
+   },
+   "type": {
+    "en": "Fabric wholesale system",
+    "ar": "نظام جملة أقمشة"
+   },
+   "desc": {
+    "en": "Fabric sold by the metre, invoices to PDF and WhatsApp, a customer ledger and the end-of-day cash.",
+    "ar": "بيع القماش بالمتر، فواتير PDF وعلى واتساب، حسابات العملاء وتقفيل الكاش آخر اليوم."
+   },
+   "logo": null,
+   "tags": [
+    {
+     "en": "PHP",
+     "ar": "PHP"
+    },
+    {
+     "en": "MySQL",
+     "ar": "MySQL"
+    },
+    {
+     "en": "PDF invoices",
+     "ar": "PDF invoices"
+    }
+   ],
+   "mono": "MF",
+   "image": "/assets/systems/manar-fashion.w.webp",
+   "imageW": 960,
+   "imageH": 661
+  },
+  {
+   "id": "system-zains-cash",
+   "kind": "system",
+   "name": {
+    "en": "Zains Cash",
+    "ar": "Zains Cash"
+   },
+   "type": {
+    "en": "Cash and shift closing",
+    "ar": "الكاش وتقفيل الشيفت"
+   },
+   "desc": {
+    "en": "Daily cash, shift closing, suppliers and reconciliation, with a fee per payment method so the cash box receives the net.",
+    "ar": "الكاش اليومي وتقفيل الشيفت والموردين والتسويات، ولكل طريقة دفع عمولتها عشان الخزنة تستلم الصافي."
+   },
+   "logo": "/assets/brands/zains-cash.webp",
+   "tags": [
+    {
+     "en": "PHP",
+     "ar": "PHP"
+    },
+    {
+     "en": "MySQL",
+     "ar": "MySQL"
+    }
+   ],
+   "image": "/assets/systems/zains-cash.w.webp",
+   "imageW": 960,
+   "imageH": 600
+  },
+  {
+   "id": "system-wood-engine",
+   "kind": "system",
+   "name": {
+    "en": "Wood Engine",
+    "ar": "Wood Engine"
+   },
+   "type": {
+    "en": "Timber trading system",
+    "ar": "نظام تجارة أخشاب"
+   },
+   "desc": {
+    "en": "For a wholesale timber trader: shipments with landed cost, stock by lot, sales and receivables.",
+    "ar": "لتاجر خشب جملة: الشحنات بتكلفتها الفعلية، المخزون باللوط، المبيعات والمديونيات."
+   },
+   "logo": null,
+   "tags": [
+    {
+     "en": "Python",
+     "ar": "Python"
+    },
+    {
+     "en": "SQLite",
+     "ar": "SQLite"
+    },
+    {
+     "en": "Wholesale",
+     "ar": "Wholesale"
+    }
+   ],
+   "mono": "WE",
+   "image": "/assets/systems/wood-engine.w.webp",
+   "imageW": 960,
+   "imageH": 599
+  },
+  {
+   "id": "system-pharmacy-system",
+   "kind": "system",
+   "name": {
+    "en": "Pharmacy System",
+    "ar": "نظام صيدلية"
+   },
+   "type": {
+    "en": "Pharmacy database design",
+    "ar": "تصميم قاعدة بيانات صيدلية"
+   },
+   "desc": {
+    "en": "Medicines in batches, sales by shift with returns, purchases, stock counts and a double-entry ledger.",
+    "ar": "الأدوية بالتشغيلات، المبيعات بالشيفت والمرتجعات، المشتريات والجرد ودفتر قيد مزدوج."
+   },
+   "logo": null,
+   "tags": [
+    {
+     "en": "MySQL 8",
+     "ar": "MySQL 8"
+    },
+    {
+     "en": "Accounting",
+     "ar": "Accounting"
+    }
+   ],
+   "mono": "Rx",
+   "image": "/assets/systems/pharmacy-system.w.webp",
+   "imageW": 960,
+   "imageH": 599
+  },
+  {
+   "id": "product-ugc-arabia",
+   "kind": "product",
+   "name": {
+    "en": "UGC ARABIA",
+    "ar": "UGC ARABIA"
+   },
+   "desc": {
+    "en": "A marketplace and community that connects brands with UGC creators across the Arab world.",
+    "ar": "منصة ومجتمع بيوصّل البراندات بصنّاع محتوى UGC في الوطن العربي."
+   },
+   "logo": "/assets/brands/ugc-arabia.webp",
+   "link": "https://ugc-arabia.com",
+   "linkLabel": "ugc-arabia.com"
+  },
+  {
+   "id": "product-ctrl-bio",
+   "kind": "product",
+   "name": {
+    "en": "CTRL Bio",
+    "ar": "CTRL Bio"
+   },
+   "desc": {
+    "en": "One link in bio for everything: store, WhatsApp and socials on one fast page, with real analytics.",
+    "ar": "لينك واحد في البايو لكل حاجة: متجرك وواتسابك وحساباتك في صفحة واحدة سريعة بإحصائيات حقيقية."
+   },
+   "logo": null,
+   "mono": "CTRL",
+   "link": "https://ctrlbiohub.com",
+   "linkLabel": "ctrlbiohub.com"
+  },
+  {
+   "id": "product-ctrl-reply",
+   "kind": "product",
+   "name": {
+    "en": "CTRL Reply",
+    "ar": "CTRL Reply"
+   },
+   "desc": {
+    "en": "Automatic replies to Facebook and Instagram comments, with a private message to every commenter.",
+    "ar": "رد أوتوماتيك على كومنتات فيسبوك وإنستجرام مع رسالة خاصة لكل اللي بيعلّق."
+   },
+   "logo": null,
+   "mono": "CTRL"
+  },
+  {
+   "id": "product-ctrl-orders-cod",
+   "kind": "product",
+   "name": {
+    "en": "CTRL Orders COD",
+    "ar": "CTRL Orders COD"
+   },
+   "desc": {
+    "en": "Cash-on-delivery order form app for Shopify stores.",
+    "ar": "تطبيق فورم طلب بالدفع عند الاستلام لمتاجر شوبيفاي."
+   },
+   "logo": null,
+   "mono": "CTRL"
+  },
+  {
+   "id": "studio-emma-spa-site",
+   "kind": "studio",
+   "name": {
+    "en": "Emma's Spa & Nail Salon",
+    "ar": "Emma's Spa & Nail Salon"
+   },
+   "type": {
+    "en": "New website",
+    "ar": "موقع جديد"
+   },
+   "image": "/assets/work/emma-spa-site.w.webp",
+   "imageW": 720,
+   "imageH": 960,
+   "link": "https://emmaspaegypt.com"
+  },
+  {
+   "id": "studio-dd-growth",
+   "kind": "studio",
+   "name": {
+    "en": "DD Perfumes Store",
+    "ar": "DD Perfumes Store"
+   },
+   "type": {
+    "en": "+770% followers in 28 days",
+    "ar": "+770% متابعين في ٢٨ يوم"
+   },
+   "image": "/assets/work/dd-growth.w.webp",
+   "imageW": 720,
+   "imageH": 960,
+   "link": "https://www.instagram.com/p/DdydDMzDXSH/"
+  },
+  {
+   "id": "studio-lavie-redesign",
+   "kind": "studio",
+   "name": {
+    "en": "Lavie Perfumes",
+    "ar": "Lavie Perfumes"
+   },
+   "type": {
+    "en": "Store redesign",
+    "ar": "إعادة تصميم المتجر"
+   },
+   "image": "/assets/work/lavie-redesign.w.webp",
+   "imageW": 720,
+   "imageH": 960,
+   "link": "https://www.instagram.com/p/DbvvlW6IQQV/"
+  },
+  {
+   "id": "studio-a2z-launch",
+   "kind": "studio",
+   "name": {
+    "en": "A2Z Perfumes",
+    "ar": "A2Z Perfumes"
+   },
+   "type": {
+    "en": "E-commerce launch",
+    "ar": "إطلاق المتجر"
+   },
+   "image": "/assets/work/a2z-launch.w.webp",
+   "imageW": 720,
+   "imageH": 960,
+   "link": "https://www.instagram.com/p/Dbvu_N3I9AI/"
+  },
+  {
+   "id": "studio-zs-launch",
+   "kind": "studio",
+   "name": {
+    "en": "ZS Store",
+    "ar": "ZS Store"
+   },
+   "type": {
+    "en": "E-commerce launch",
+    "ar": "إطلاق المتجر"
+   },
+   "image": "/assets/work/zs-launch.w.webp",
+   "imageW": 720,
+   "imageH": 960,
+   "link": "https://www.instagram.com/p/DbvukB5orit/"
+  },
+  {
+   "id": "studio-prizero-site",
+   "kind": "studio",
+   "name": {
+    "en": "PRIZERO Electronics",
+    "ar": "PRIZERO Electronics"
+   },
+   "type": {
+    "en": "Website and dashboard",
+    "ar": "موقع ولوحة تحكم"
+   },
+   "image": "/assets/work/prizero-site.w.webp",
+   "imageW": 720,
+   "imageH": 960,
+   "link": "https://www.instagram.com/p/DUiPYDciErQ/"
+  },
+  {
+   "id": "studio-zakharef",
+   "kind": "studio",
+   "name": {
+    "en": "Zakharef Al Nasr, Jordan",
+    "ar": "زخارف النصر، الأردن"
+   },
+   "type": {
+    "en": "Real estate campaign",
+    "ar": "حملة تسويق عقاري"
+   },
+   "image": "/assets/work/zakharef.w.webp",
+   "imageW": 720,
+   "imageH": 960,
+   "link": "https://www.instagram.com/p/Da8rMQFII7k/"
+  },
+  {
+   "id": "studio-konooz",
+   "kind": "studio",
+   "name": {
+    "en": "Konooz",
+    "ar": "كنوز"
+   },
+   "type": {
+    "en": "Ramadan program production",
+    "ar": "إنتاج برنامج رمضان"
+   },
+   "image": "/assets/work/konooz.w.webp",
+   "imageW": 720,
+   "imageH": 960,
+   "link": "https://www.instagram.com/p/DUiX0GuiCHM/"
+  },
+  {
+   "id": "studio-evika-site",
+   "kind": "studio",
+   "name": {
+    "en": "Evika Store",
+    "ar": "Evika Store"
+   },
+   "type": {
+    "en": "Website launch",
+    "ar": "إطلاق الموقع"
+   },
+   "image": "/assets/work/evika-site.w.webp",
+   "imageW": 720,
+   "imageH": 960,
+   "link": "https://www.instagram.com/p/DXdO51jCBtH/"
+  }
+ ],
+ "stats": [
+  {
+   "value": "10.9M+",
+   "unit": {
+    "en": "EGP",
+    "ar": "ج.م"
+   },
+   "label": {
+    "en": "in sales from our Meta ads",
+    "ar": "مبيعات من إعلانات ميتا"
+   }
+  },
+  {
+   "value": "3.0X",
+   "unit": {
+    "en": "",
+    "ar": ""
+   },
+   "label": {
+    "en": "back for every EGP 1 of ad spend",
+    "ar": "عائد على كل جنيه إعلانات"
+   }
+  },
+  {
+   "value": "5,600+",
+   "unit": {
+    "en": "",
+    "ar": ""
+   },
+   "label": {
+    "en": "orders from Meta ads",
+    "ar": "أوردر من إعلانات ميتا"
+   }
+  },
+  {
+   "value": "101K+",
+   "unit": {
+    "en": "",
+    "ar": ""
+   },
+   "label": {
+    "en": "messaging conversations",
+    "ar": "محادثة على الرسائل"
+   }
+  },
+  {
+   "value": "64.3M+",
+   "unit": {
+    "en": "",
+    "ar": ""
+   },
+   "label": {
+    "en": "Facebook views on the pages we run, 2026",
+    "ar": "مشاهدة على فيسبوك للصفحات اللي بنديرها في 2026"
+   }
+  },
+  {
+   "value": "626K+",
+   "unit": {
+    "en": "",
+    "ar": ""
+   },
+   "label": {
+    "en": "new followers on those pages, 2026",
+    "ar": "متابع جديد للصفحات دي في 2026"
+   }
+  }
+ ],
+ "statsNote": {
+  "en": "Ads: lifetime data from the ad accounts we run, Oct 2023 to Nov 2026. Pages: Facebook, 1 Jan to 13 Nov 2026.",
+  "ar": "الإعلانات: من أول يوم في الحسابات اللي بنديرها، من أكتوبر 2023 لنوفمبر 2026. الصفحات: فيسبوك، من 1 يناير لـ 13 نوفمبر 2026."
+ },
+ "resultsTitle": {
+  "en": "Numbers, not promises",
+  "ar": "أرقام مش وعود"
+ },
+ "resultsSub": {
+  "en": "Every number here comes straight from Meta Ads Manager or Business Suite.",
+  "ar": "كل رقم هنا جاي من Meta Ads Manager أو Business Suite مباشرة."
+ },
+ "cases": [
+  {
+   "brand": {
+    "en": "DD Perfumes Store",
+    "ar": "DD Perfumes Store"
+   },
+   "logo": "/assets/brands/dd-perfumes.webp",
+   "title": {
+    "en": "28 days of organic growth",
+    "ar": "٢٨ يوم نمو أورجانيك"
+   },
+   "desc": {
+    "en": "We took over the page and rebuilt its content. In 28 days it hit the best numbers in its history, without relying on ads.",
+    "ar": "استلمنا الصفحة وبنينا المحتوى من جديد. في ٢٨ يوم سجلت أعلى أرقام في تاريخها، من غير ما نعتمد على الإعلانات."
+   },
+   "rows": [
+    {
+     "label": {
+      "en": "New followers",
+      "ar": "متابعين جدد"
+     },
+     "value": "25.4K",
+     "valueAr": "25.4K",
+     "note": {
+      "en": "+770%",
+      "ar": "+770%"
+     },
+     "up": true
+    },
+    {
+     "label": {
+      "en": "Views",
+      "ar": "مشاهدات"
+     },
+     "value": "4.1M",
+     "valueAr": "4.1M",
+     "note": {
+      "en": "93% organic",
+      "ar": "93% أورجانيك"
+     },
+     "up": false
+    },
+    {
+     "label": {
+      "en": "Page visits",
+      "ar": "زيارات للصفحة"
+     },
+     "value": "320K",
+     "valueAr": "320K",
+     "note": {
+      "en": "+598%",
+      "ar": "+598%"
+     },
+     "up": true
+    },
+    {
+     "label": {
+      "en": "New conversations",
+      "ar": "محادثات جديدة"
+     },
+     "value": "16K+",
+     "valueAr": "16K+",
+     "note": {
+      "en": "Messenger and DM",
+      "ar": "ماسنجر ودايركت"
+     },
+     "up": false
+    },
+    {
+     "label": {
+      "en": "Interactions",
+      "ar": "تفاعل"
+     },
+     "value": "36K",
+     "valueAr": "36K",
+     "note": {
+      "en": "+1,000%",
+      "ar": "+1,000%"
+     },
+     "up": true
+    },
+    {
+     "label": {
+      "en": "Best day ever",
+      "ar": "أعلى يوم في التاريخ"
+     },
+     "value": "830K",
+     "valueAr": "830K",
+     "note": {
+      "en": "views on 12 Sep 2026",
+      "ar": "مشاهدة يوم ١٢ سبتمبر ٢٠٢٦"
+     },
+     "up": false
+    }
+   ],
+   "did": [],
+   "source": {
+    "en": "30 Aug – 26 Sep 2026 compared with the previous 28 days. Source: Meta Business Suite.",
+    "ar": "من ٣٠ أغسطس لـ ٢٦ سبتمبر ٢٠٢٦ مقارنةً بالـ٢٨ يوم اللي قبلهم. المصدر: Meta Business Suite."
+   }
+  },
+  {
+   "brand": {
+    "en": "E-commerce brand",
+    "ar": "براند تجارة إلكترونية"
+   },
+   "logo": null,
+   "title": {
+    "en": "From 1X to 16X ROAS in 30 days",
+    "ar": "من 1X لـ 16X ROAS في ٣٠ يوم"
+   },
+   "desc": {
+    "en": "An online store was spending with no results. We rebuilt the funnel from ad to order and added smart retargeting.",
+    "ar": "متجر أونلاين كان بيصرف من غير نتيجة. بنينا الفانل من الإعلان لحد الأوردر، وضفنا ريتارجتينج ذكي."
+   },
+   "rows": [
+    {
+     "label": {
+      "en": "Sales in 30 days",
+      "ar": "مبيعات في ٣٠ يوم"
+     },
+     "value": "1,046,225 EGP",
+     "valueAr": "1,046,225 ج.م",
+     "note": {
+      "en": "from Meta ads",
+      "ar": "من إعلانات ميتا"
+     },
+     "up": false
+    },
+    {
+     "label": {
+      "en": "Return on ad spend",
+      "ar": "العائد على الإعلانات"
+     },
+     "value": "16X",
+     "valueAr": "16X",
+     "note": {
+      "en": "up from 1X",
+      "ar": "بعد ما كان 1X"
+     },
+     "up": false
+    }
+   ],
+   "did": [
+    {
+     "en": "Rebuilt the funnel from ad to order",
+     "ar": "بنينا الفانل من الإعلان لحد الأوردر"
+    },
+    {
+     "en": "Added smart retargeting",
+     "ar": "ضفنا ريتارجتينج ذكي"
+    },
+    {
+     "en": "Tested and optimized every day",
+     "ar": "اختبارات وتحسين كل يوم"
+    }
+   ],
+   "source": {
+    "en": "Source: Meta Ads Manager.",
+    "ar": "المصدر: Meta Ads Manager."
+   }
+  }
+ ],
+ "proof": [
+  {
+   "image": "/assets/proof/laptops.w.webp",
+   "caption": {
+    "en": "Laptop store: top campaigns by purchase value, lifetime",
+    "ar": "متجر لابتوبات: أعلى الحملات في قيمة المبيعات، من البداية"
+   },
+   "imageW": 740,
+   "imageH": 356
+  },
+  {
+   "image": "/assets/proof/perfume.w.webp",
+   "caption": {
+    "en": "Perfume brand: biggest campaigns by spend, lifetime",
+    "ar": "براند عطور: أكبر الحملات في الصرف، من البداية"
+   },
+   "imageW": 844,
+   "imageH": 539
+  },
+  {
+   "image": "/assets/proof/messages.w.webp",
+   "caption": {
+    "en": "Laptop store: messaging campaigns, lifetime",
+    "ar": "متجر لابتوبات: حملات الرسائل، من البداية"
+   },
+   "imageW": 506,
+   "imageH": 466
+  },
+  {
+   "image": "/assets/proof/pages.w.webp",
+   "caption": {
+    "en": "Perfume retail chain: Facebook page insights, 2026",
+    "ar": "سلسلة محلات عطور: إحصائيات صفحة فيسبوك، 2026"
+   },
+   "imageW": 678,
+   "imageH": 792
+  }
+ ],
+ "proofNote": {
+  "en": "Names are blurred for client privacy. Purchase value is what Meta attributes to the ads. Sources: Meta Ads Manager, lifetime data from Oct 2023 to Nov 2026, and Meta Business Suite. Pulled on 14 Nov 2026.",
+  "ar": "الأسامي متغطية حفاظًا على خصوصية العملاء. قيمة المبيعات هي اللي ميتا بتنسبها للإعلانات. المصادر: Meta Ads Manager (من أكتوبر 2023 لنوفمبر 2026) و Meta Business Suite. اتسحبت يوم 14 نوفمبر 2026."
+ },
+ "clients": [
+  {
+   "name": {
+    "en": "Emma's Spa",
+    "ar": "Emma's Spa"
+   },
+   "field": {
+    "en": "Spa and beauty",
+    "ar": "سبا وتجميل"
+   },
+   "logo": "/assets/brands/emma-spa.webp"
+  },
+  {
+   "name": {
+    "en": "Hassan Negma",
+    "ar": "Hassan Negma"
+   },
+   "field": {
+    "en": "Grooming",
+    "ar": "صالونات"
+   },
+   "logo": "/assets/brands/hassan-negma.webp"
+  },
+  {
+   "name": {
+    "en": "VIP EGYPT",
+    "ar": "VIP EGYPT"
+   },
+   "field": {
+    "en": "Travel",
+    "ar": "سياحة"
+   },
+   "logo": "/assets/brands/vip-egypt.webp"
+  },
+  {
+   "name": {
+    "en": "668 Coffee",
+    "ar": "668 Coffee"
+   },
+   "field": {
+    "en": "Food",
+    "ar": "مطاعم"
+   },
+   "logo": "/assets/brands/cafe-668.webp"
+  },
+  {
+   "name": {
+    "en": "Fabrx",
+    "ar": "Fabrx"
+   },
+   "field": {
+    "en": "Fashion",
+    "ar": "ملابس"
+   },
+   "logo": "/assets/brands/fabrx.webp"
+  },
+  {
+   "name": {
+    "en": "Shadow Teacher",
+    "ar": "Shadow Teacher"
+   },
+   "field": {
+    "en": "Education",
+    "ar": "تعليم"
+   },
+   "logo": "/assets/brands/shadow-teacher.webp"
+  },
+  {
+   "name": {
+    "en": "Green Pharmacy",
+    "ar": "Green Pharmacy"
+   },
+   "field": {
+    "en": "Health and pharmacy",
+    "ar": "صحة وصيدليات"
+   },
+   "logo": "/assets/brands/green-pharmacy.webp"
+  },
+  {
+   "name": {
+    "en": "Kims",
+    "ar": "Kims"
+   },
+   "field": {
+    "en": "Food",
+    "ar": "مطاعم"
+   },
+   "logo": "/assets/brands/kims.webp"
+  },
+  {
+   "name": {
+    "en": "Seava",
+    "ar": "Seava"
+   },
+   "field": {
+    "en": "Travel",
+    "ar": "سياحة"
+   },
+   "logo": "/assets/brands/seava.webp"
+  },
+  {
+   "name": {
+    "en": "Allen Travel",
+    "ar": "Allen Travel"
+   },
+   "field": {
+    "en": "Travel",
+    "ar": "سياحة"
+   },
+   "logo": "/assets/brands/allen-travel.webp"
+  },
+  {
+   "name": {
+    "en": "Manar Fashion",
+    "ar": "Manar Fashion"
+   },
+   "field": {
+    "en": "Fashion",
+    "ar": "ملابس"
+   },
+   "logo": null
+  },
+  {
+   "name": {
+    "en": "DD Perfumes Store",
+    "ar": "DD Perfumes Store"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/dd-perfumes.webp"
+  },
+  {
+   "name": {
+    "en": "Lavie Perfumes",
+    "ar": "Lavie Perfumes"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/lavie.webp"
+  },
+  {
+   "name": {
+    "en": "A2Z Perfumes",
+    "ar": "A2Z Perfumes"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/a2z.webp"
+  },
+  {
+   "name": {
+    "en": "Zan2t Satat",
+    "ar": "Zan2t Satat"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/zan2t.webp"
+  },
+  {
+   "name": {
+    "en": "Turkish Perfumes",
+    "ar": "Turkish Perfumes"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/turkish.webp"
+  },
+  {
+   "name": {
+    "en": "Sama Perfumes",
+    "ar": "Sama Perfumes"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/sama.webp"
+  },
+  {
+   "name": {
+    "en": "Roza Perfumes",
+    "ar": "Roza Perfumes"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/roza.webp"
+  },
+  {
+   "name": {
+    "en": "Evika Store",
+    "ar": "Evika Store"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/evika.webp"
+  },
+  {
+   "name": {
+    "en": "OXEN Perfumes",
+    "ar": "OXEN Perfumes"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/oxen.webp"
+  },
+  {
+   "name": {
+    "en": "Perfumes House",
+    "ar": "Perfumes House"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/perfumes-house.webp"
+  },
+  {
+   "name": {
+    "en": "Perfume Club",
+    "ar": "Perfume Club"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/perfume-club.webp"
+  },
+  {
+   "name": {
+    "en": "Halim Group",
+    "ar": "حليم جروب للعطور"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": "/assets/brands/halim.webp"
+  },
+  {
+   "name": {
+    "en": "Tibah Perfumes",
+    "ar": "Tibah Perfumes"
+   },
+   "field": {
+    "en": "Perfumes",
+    "ar": "عطور"
+   },
+   "logo": null
+  },
+  {
+   "name": {
+    "en": "PRIZERO Electronics",
+    "ar": "PRIZERO Electronics"
+   },
+   "field": {
+    "en": "Electronics",
+    "ar": "إلكترونيات"
+   },
+   "logo": "/assets/brands/prizero.webp"
+  },
+  {
+   "name": {
+    "en": "Moga Laptop",
+    "ar": "موجة لابتوب"
+   },
+   "field": {
+    "en": "Electronics",
+    "ar": "إلكترونيات"
+   },
+   "logo": "/assets/brands/moga-laptop.webp"
+  },
+  {
+   "name": {
+    "en": "ELFATEH",
+    "ar": "الفاتح"
+   },
+   "field": {
+    "en": "Electronics",
+    "ar": "إلكترونيات"
+   },
+   "logo": "/assets/brands/elfateh.webp"
+  },
+  {
+   "name": {
+    "en": "Euro Brands",
+    "ar": "يورو براند"
+   },
+   "field": {
+    "en": "Fashion",
+    "ar": "ملابس"
+   },
+   "logo": "/assets/brands/euro-brands.webp"
+  },
+  {
+   "name": {
+    "en": "R&G Originals Brands",
+    "ar": "R&G Originals Brands"
+   },
+   "field": {
+    "en": "Fashion",
+    "ar": "ملابس"
+   },
+   "logo": "/assets/brands/rg-originals.webp"
+  },
+  {
+   "name": {
+    "en": "Brands Store",
+    "ar": "Brands Store"
+   },
+   "field": {
+    "en": "Fashion",
+    "ar": "ملابس"
+   },
+   "logo": "/assets/brands/brands-store.webp"
+  },
+  {
+   "name": {
+    "en": "Murasaki Store",
+    "ar": "Murasaki Store"
+   },
+   "field": {
+    "en": "Fashion",
+    "ar": "ملابس"
+   },
+   "logo": "/assets/brands/murasaki.webp"
+  },
+  {
+   "name": {
+    "en": "KOK Store",
+    "ar": "KOK Store"
+   },
+   "field": {
+    "en": "Fashion",
+    "ar": "ملابس"
+   },
+   "logo": "/assets/brands/kok-store.webp"
+  },
+  {
+   "name": {
+    "en": "Mall Issa",
+    "ar": "مول عيسى"
+   },
+   "field": {
+    "en": "Retail",
+    "ar": "تجزئة"
+   },
+   "logo": "/assets/brands/mall-issa.webp"
+  },
+  {
+   "name": {
+    "en": "Zakharef Al Nasr",
+    "ar": "زخارف النصر"
+   },
+   "field": {
+    "en": "Real estate",
+    "ar": "عقارات"
+   },
+   "logo": "/assets/brands/zakharef.webp"
+  },
+  {
+   "name": {
+    "en": "Freshii Egypt",
+    "ar": "Freshii Egypt"
+   },
+   "field": {
+    "en": "Food",
+    "ar": "مطاعم"
+   },
+   "logo": "/assets/brands/freshii.webp"
+  },
+  {
+   "name": {
+    "en": "Maamly",
+    "ar": "معاملي"
+   },
+   "field": {
+    "en": "Media",
+    "ar": "إنتاج محتوى"
+   },
+   "logo": "/assets/brands/maamly.webp"
+  },
+  {
+   "name": {
+    "en": "Da Vinci Art Academy",
+    "ar": "Da Vinci Art Academy"
+   },
+   "field": {
+    "en": "Education",
+    "ar": "تعليم"
+   },
+   "logo": "/assets/brands/davinci.webp"
+  },
+  {
+   "name": {
+    "en": "Amartrips",
+    "ar": "Amartrips"
+   },
+   "field": {
+    "en": "Travel",
+    "ar": "سياحة"
+   },
+   "logo": "/assets/brands/amartrips.webp"
+  },
+  {
+   "name": {
+    "en": "Abu Eid Salon",
+    "ar": "صالون أبو عيد"
+   },
+   "field": {
+    "en": "Grooming",
+    "ar": "صالونات"
+   },
+   "logo": "/assets/brands/abu-eid.webp"
+  },
+  {
+   "name": {
+    "en": "Cool Makers",
+    "ar": "كوول ميكرز"
+   },
+   "field": {
+    "en": "Air conditioning",
+    "ar": "تكييفات"
+   },
+   "logo": "/assets/brands/cool-makers.webp"
+  },
+  {
+   "name": {
+    "en": "Home Cool",
+    "ar": "Home Cool"
+   },
+   "field": {
+    "en": "Air conditioning",
+    "ar": "تكييفات"
+   },
+   "logo": "/assets/brands/home-cool.webp"
+  },
+  {
+   "name": {
+    "en": "UGC ARABIA",
+    "ar": "UGC ARABIA"
+   },
+   "field": {
+    "en": "Creators",
+    "ar": "صنّاع محتوى"
+   },
+   "logo": "/assets/brands/ugc-arabia.webp"
+  }
+ ],
+ "clientsTitle": {
+  "en": "Brands that took control",
+  "ar": "براندات مسكت الكنترول"
+ },
+ "clientsSub": {
+  "en": "40+ brands in Egypt and Jordan, from perfume houses to real estate.",
+  "ar": "أكتر من 40 براند في مصر والأردن، من العطور للعقارات."
+ },
+ "services": [
+  {
+   "key": "A",
+   "title": {
+    "en": "Meta & TikTok ads that sell",
+    "ar": "إعلانات ميتا وتيك توك اللي بتبيع"
+   },
+   "desc": {
+    "en": "Campaigns built for cash on delivery: offer and audience research, creatives, Pixel and Conversions API, daily testing. We report in ROAS, CPA and real orders, not likes.",
+    "ar": "حملات معمولة لسوق الدفع عند الاستلام: العرض والجمهور، الكريتيف، البيكسل والـ Conversions API، واختبارات كل يوم. وبنقيس بالـ ROAS والـ CPA والأوردرات، مش باللايكات."
+   },
+   "result": {
+    "en": "Recent result: 1,046,225 EGP in sales in 30 days at 16X ROAS.",
+    "ar": "آخر نتيجة: مبيعات 1,046,225 جنيه في ٣٠ يوم بعائد 16X."
+   },
+   "bullets": [
+    {
+     "en": "Media buying on Meta and TikTok",
+     "ar": "ميديا باينج على ميتا وتيك توك"
+    },
+    {
+     "en": "Pixel and Conversions API setup",
+     "ar": "ربط البيكسل والـ Conversions API"
+    },
+    {
+     "en": "Funnels and smart retargeting",
+     "ar": "فانل كامل وريتارجتينج ذكي"
+    },
+    {
+     "en": "Clear weekly reporting",
+     "ar": "تقارير أسبوعية واضحة"
+    }
+   ],
+   "url": "https://ctrlsolutions-eg.com/services/meta-tiktok-ads/",
+   "urlAr": "https://ctrlsolutions-eg.com/ar/services/meta-tiktok-ads/",
+   "need": {
+    "en": "Ads",
+    "ar": "إعلانات"
+   }
+  },
+  {
+   "key": "C",
+   "title": {
+    "en": "Content and social media",
+    "ar": "محتوى وإدارة سوشيال ميديا"
+   },
+   "desc": {
+    "en": "Strategy, monthly calendars, captions and designs in your brand's voice, plus full page management so your page stays alive every day.",
+    "ar": "استراتيجية وخطة شهرية وكابشنز وتصميمات بروح البراند، وإدارة كاملة للصفحة عشان تفضل عايشة كل يوم."
+   },
+   "result": {
+    "en": "Recent result: DD Perfumes Store gained 25.4K followers in 28 days, 93% of views organic.",
+    "ar": "آخر نتيجة: DD Perfumes Store كسبت 25.4K متابع في ٢٨ يوم، و٩٣٪ من المشاهدات أورجانيك."
+   },
+   "bullets": [
+    {
+     "en": "Content strategy and monthly calendar",
+     "ar": "استراتيجية محتوى وخطة شهرية"
+    },
+    {
+     "en": "Post, story and highlight design",
+     "ar": "تصميم بوستات وستوريز وهايلايتس"
+    },
+    {
+     "en": "Page management and community replies",
+     "ar": "إدارة الصفحة والرد على الجمهور"
+    },
+    {
+     "en": "Brand identity refresh",
+     "ar": "تجديد الهوية البصرية للبراند"
+    }
+   ],
+   "url": "https://ctrlsolutions-eg.com/services/social-media-management/",
+   "urlAr": "https://ctrlsolutions-eg.com/ar/services/social-media-management/",
+   "need": {
+    "en": "Content",
+    "ar": "محتوى"
+   }
+  },
+  {
+   "key": "V",
+   "title": {
+    "en": "Video production and reels",
+    "ar": "تصوير ومونتاج فيديو وريلز"
+   },
+   "desc": {
+    "en": "Reels, ad creatives and full programs, shot and edited to win the first three seconds and hold people to the last frame.",
+    "ar": "ريلز وإعلانات وبرامج كاملة، تصوير ومونتاج يكسب أول ٣ ثواني ويخلي الناس تكمل لآخر لقطة."
+   },
+   "result": {
+    "en": "Recent work: reels and ad videos for PRIZERO, product content for DD and Euro Brands, and the Ramadan program Konooz.",
+    "ar": "من شغلنا: ريلز وإعلانات PRIZERO، محتوى DD وEuro Brands، وإنتاج برنامج رمضان «كنوز»."
+   },
+   "bullets": [
+    {
+     "en": "Reels and video ads",
+     "ar": "ريلز وفيديوهات إعلانية"
+    },
+    {
+     "en": "Shooting and editing",
+     "ar": "تصوير ومونتاج"
+    },
+    {
+     "en": "Series and seasonal programs",
+     "ar": "سلاسل وبرامج موسمية"
+    },
+    {
+     "en": "Hooks and scripts that stop the scroll",
+     "ar": "هوكات وسكريبتات بتوقف السكرول"
+    }
+   ],
+   "url": "https://ctrlsolutions-eg.com/services/video-production/",
+   "urlAr": "https://ctrlsolutions-eg.com/ar/services/video-production/",
+   "need": {
+    "en": "Video",
+    "ar": "فيديو"
+   }
+  },
+  {
+   "key": "S",
+   "title": {
+    "en": "Online stores and websites",
+    "ar": "تصميم وإطلاق متاجر ومواقع"
+   },
+   "desc": {
+    "en": "Shopify, Wuilt or fully custom stores, built to sell and connected to your ads, COD order forms, dashboards and Telegram order alerts.",
+    "ar": "متاجر على شوبيفاي ووُلت أو برمجة خاصة، معمولة عشان تبيع ومربوطة بإعلاناتك وفورم الطلب ولوحات التحكم وإشعارات تيليجرام."
+   },
+   "result": {
+    "en": "Recent launches: A2Z Perfumes, Lavie Perfumes, Zan2t Satat, Evika Store and PRIZERO.",
+    "ar": "آخر الإطلاقات: A2Z Perfumes وLavie Perfumes وZan2t Satat وEvika Store وPRIZERO."
+   },
+   "bullets": [
+    {
+     "en": "Store design and launch",
+     "ar": "تصميم وإطلاق المتجر"
+    },
+    {
+     "en": "Custom websites and admin dashboards",
+     "ar": "مواقع ولوحات تحكم مخصصة"
+    },
+    {
+     "en": "iPhone and Android apps",
+     "ar": "تطبيقات آيفون وأندرويد"
+    },
+    {
+     "en": "COD forms and order systems",
+     "ar": "فورم طلب COD وأنظمة أوردرات"
+    },
+    {
+     "en": "ERP, POS, clinic and call systems",
+     "ar": "أنظمة ERP وكاشير وعيادات ومكالمات"
+    }
+   ],
+   "url": "https://ctrlsolutions-eg.com/services/shopify-store-design/",
+   "urlAr": "https://ctrlsolutions-eg.com/ar/services/shopify-store-design/",
+   "need": {
+    "en": "Stores",
+    "ar": "متاجر"
+   }
+  },
+  {
+   "key": "T",
+   "title": {
+    "en": "Talent management and UGC creators",
+    "ar": "إدارة المواهب وصنّاع المحتوى"
+   },
+   "desc": {
+    "en": "Creators make content people trust. Through UGC ARABIA we match brands with creators across the Arab world and handle everything from brief to final file.",
+    "ar": "صانع المحتوى بيعمل محتوى الناس بتصدقه. من خلال UGC ARABIA بنوصّل البراندات بصنّاع محتوى في الوطن العربي، وبنتابع كل حاجة من البريف للتسليم."
+   },
+   "result": {
+    "en": "Powered by UGC ARABIA, our creator platform.",
+    "ar": "من خلال منصتنا UGC ARABIA."
+   },
+   "bullets": [
+    {
+     "en": "UGC creator sourcing",
+     "ar": "اختيار صنّاع محتوى UGC"
+    },
+    {
+     "en": "Briefs, usage rights and delivery",
+     "ar": "البريف وحقوق الاستخدام والتسليم"
+    },
+    {
+     "en": "Talent management",
+     "ar": "إدارة المواهب"
+    },
+    {
+     "en": "Influencer collaborations",
+     "ar": "تعاونات مع المؤثرين"
+    }
+   ],
+   "url": "https://ctrlsolutions-eg.com/services/ugc-creators/",
+   "urlAr": "https://ctrlsolutions-eg.com/ar/services/ugc-creators/",
+   "need": {
+    "en": "Talents",
+    "ar": "مواهب"
+   }
+  }
+ ],
+ "servicesTitle": {
+  "en": "Five shortcuts to growth",
+  "ar": "خمس اختصارات للنمو"
+ },
+ "founder": {
+  "title": {
+   "en": "Meet the founder",
+   "ar": "تعرّف على المؤسس"
+  },
+  "name": {
+   "en": "Islam Mohamed Abdelaziz",
+   "ar": "إسلام محمد عبد العزيز"
+  },
+  "role": {
+   "en": "Founder & CEO, CTRL Solutions",
+   "ar": "المؤسس والمدير التنفيذي، CTRL Solutions"
+  },
+  "quote": {
+   "en": "“We don't run ads. We build revenue systems.”",
+   "ar": "«إحنا مش بنعمل إعلانات. إحنا بنبني أنظمة بتجيب فلوس.»"
+  },
+  "bio": {
+   "en": "Islam Mohamed Abdelaziz started as a content creator, then became a social media specialist and media buyer. He founded CTRL Solutions to put creativity and numbers in the same room.",
+   "ar": "إسلام محمد عبد العزيز بدأ كونتنت كرييتور، وبعدين سوشيال ميديا سبيشاليست وميديا باير، وأسس CTRL Solutions عشان يجمع الإبداع والأرقام في نفس المكان."
+  },
+  "photo": "/assets/img/islam-mohamed-studio.webp",
+  "url": "https://ctrlsolutions-eg.com/islam-mohamed/",
+  "urlAr": "https://ctrlsolutions-eg.com/ar/islam-mohamed/"
+ }
+}

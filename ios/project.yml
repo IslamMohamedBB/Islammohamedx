@@ -1,0 +1,44 @@
+name: CTRLSolutions
+options:
+  bundleIdPrefix: com.ctrlsolutions
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: ar
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: R6TX8NC8M6
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_BITCODE: NO
+targets:
+  CTRLSolutions:
+    type: application
+    platform: iOS
+    sources:
+      - path: CTRLSolutions
+      - path: Seed
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ctrlsolutions.app
+        PRODUCT_NAME: CTRLSolutions
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: CTRLSolutions/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+schemes:
+  CTRLSolutions:
+    build:
+      targets:
+        CTRLSolutions: all
+    run:
+      config: Debug
+    archive:
+      config: Release

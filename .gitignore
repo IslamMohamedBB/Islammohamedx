@@ -1,0 +1,4 @@
+ios/*.xcodeproj
+ios/shots/
+__pycache__/
+*.pyc
