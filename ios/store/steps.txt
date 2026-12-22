@@ -1,6 +1,2 @@
-status
-info
-meta
 age
 review
-status

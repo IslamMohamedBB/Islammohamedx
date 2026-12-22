@@ -189,18 +189,14 @@ def step_age():
         return
     did, attrs = cur["data"]["id"], cur["data"]["attributes"]
     note("AGE current: " + json.dumps(attrs, ensure_ascii=False))
-    booleans = {"gambling", "lootBox", "unrestrictedWebAccess", "seventeenPlus", "parentalControls", "ageAssurance",
-                "userGeneratedContent", "socialMedia", "socialMediaAgeRestricted", "messagingAndChat", "sharedLocation",
-                "advertising", "datingAndRelationships", "healthOrWellnessTopics", "gamblingAndContests"}
-    skip = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl"}
-    want = {}
-    for k, val in attrs.items():
-        if k in skip:
-            continue
-        if k in booleans or isinstance(val, bool):
-            want[k] = False
-        elif isinstance(val, str) or val is None:
-            want[k] = "NONE"
+    booleans = {"gambling", "lootBox", "unrestrictedWebAccess", "parentalControls", "ageAssurance", "userGeneratedContent",
+                "socialMedia", "socialMediaAgeRestricted", "messagingAndChat", "sharedLocation", "advertising",
+                "datingAndRelationships", "healthOrWellnessTopics"}
+    levels = {"profanityOrCrudeHumor", "horrorOrFearThemes", "alcoholTobaccoOrDrugUseOrReferences", "medicalOrTreatmentInformation",
+              "matureOrSuggestiveThemes", "sexualContentOrNudity", "sexualContentGraphicAndNudity", "violenceCartoonOrFantasy",
+              "violenceRealistic", "violenceRealisticProlongedGraphicOrSadistic", "gunsOrOtherWeapons", "gamblingSimulated", "contests"}
+    want = {k: False for k in booleans if k in attrs}
+    want.update({k: "NONE" for k in levels if k in attrs})
     for k, val in CFG.get("ageOverrides", {}).items():
         want[k] = val
     if all(attrs.get(k) == v for k, v in want.items()):
@@ -208,6 +204,19 @@ def step_age():
         return
     r = call("PATCH", f"/ageRatingDeclarations/{did}", {"data": {"type": "ageRatingDeclarations", "id": did, "attributes": want}})
     note("AGE set: " + ("ok" if r else "failed"))
+
+
+def account_review_phone(skip_app):
+    """The App Review contact phone this account already uses on its other apps (never printed)."""
+    for other in (call("GET", "/apps?fields[apps]=name&limit=50") or {}).get("data", []):
+        if other["id"] == skip_app:
+            continue
+        for v in (call("GET", f"/apps/{other['id']}/appStoreVersions?filter[platform]=IOS&limit=3") or {}).get("data", []):
+            d = call("GET", f"/appStoreVersions/{v['id']}/appStoreReviewDetail", ok=(200, 404))
+            ph = ((d or {}).get("data") or {}).get("attributes", {}).get("contactPhone")
+            if ph:
+                return ph
+    return ""
 
 
 def step_review():
@@ -220,7 +229,7 @@ def step_review():
     attrs = {"contactFirstName": "Islam", "contactLastName": "Mohamed", "contactEmail": CFG["reviewEmail"],
              "notes": open(os.path.join(HERE, "review_notes.txt"), encoding="utf-8").read().strip(),
              "demoAccountRequired": False}
-    phone = os.environ.get("REVIEW_PHONE", "").strip()
+    phone = os.environ.get("REVIEW_PHONE", "").strip() or account_review_phone(a["id"])
     if phone:
         attrs["contactPhone"] = phone
     cur = call("GET", f"/appStoreVersions/{v['id']}/appStoreReviewDetail", ok=(200, 404))
