@@ -46,12 +46,22 @@ def call(method, path, body=None, ok=(200, 201, 204)):
                          data=json.dumps(body) if body is not None else None, timeout=90)
     if r.status_code not in ok:
         detail = r.text[:900]
+        assoc = []
         try:
-            detail = " | ".join((e.get("code", "") + ": " + e.get("detail", e.get("title", ""))) for e in r.json().get("errors", []))
+            errs = r.json().get("errors", [])
+            detail = " | ".join((e.get("code", "") + ": " + e.get("detail", e.get("title", ""))) for e in errs)
+            # STATE_ERROR responses list what blocks the action under meta.associatedErrors {resource path: [errors]}
+            for e in errs:
+                for res, lst in ((e.get("meta") or {}).get("associatedErrors") or {}).items():
+                    for a in lst:
+                        assoc.append(f"{res}: {a.get('code', '')}: {a.get('detail', a.get('title', ''))}")
         except Exception:
             pass
         print(f"!! {method} {path} -> {r.status_code}: {detail}", flush=True)
         note(f"ERR {method} {path.split('?')[0]} {r.status_code}: {detail}")
+        for a in assoc:  # one annotation per blocking item, so none is cut off
+            print("   - " + a, flush=True)
+            note("BLOCKER " + a)
         return None
     return r.json() if r.text else {}
 
