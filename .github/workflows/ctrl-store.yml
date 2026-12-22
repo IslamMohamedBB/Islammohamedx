@@ -1,0 +1,40 @@
+name: CTRL app — App Store Connect
+
+on:
+  push:
+    branches: [ios-ctrl]
+    paths: ["ios/store/**", ".github/workflows/ctrl-store.yml"]
+
+concurrency:
+  group: ctrl-store
+  cancel-in-progress: false
+
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    env:
+      # App Store Connect API key identifiers (not secret). The private key itself is the ASC_KEY_P8 secret.
+      ASC_KEY_ID: JN9JS8LJ4A
+      ASC_ISSUER_ID: 59d24ccd-b321-429a-a8e0-2c2f2fa96ed0
+      REVIEW_PHONE: ${{ vars.REVIEW_PHONE }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: API key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          OUT="$RUNNER_TEMP/keys/key.p8"
+          python3 - "$OUT" <<'PY'
+          import os, re, sys
+          raw = os.environ.get("ASC_KEY_P8", "")
+          body = re.sub(r"-----(BEGIN|END)[^-]*-----", "", raw)
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+          lines = [body[i:i+64] for i in range(0, len(body), 64)]
+          open(sys.argv[1], "w").write("-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n")
+          PY
+          echo "KEY_PATH=$OUT" >> "$GITHUB_ENV"
+      - run: pip install -q pyjwt cryptography requests
+      - run: python3 ios/store/asc.py
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
