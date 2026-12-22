@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UGC ARABIA</string>
+    <string name="offline_title">مفيش إنترنت</string>
+    <string name="offline_body">اتأكد إنك متصل بالإنترنت، وهنرجع نفتح الصفحة لوحدنا أول ما النت يرجع.</string>
+    <string name="retry">حاول تاني</string>
+    <string name="social_login_title">سجّل دخول بالإيميل</string>
+    <string name="social_login_body">الدخول بجوجل أو فيسبوك مش متاح جوه التطبيق. سجّل دخول بالإيميل وكلمة المرور، ولو حسابك اتعمل بجوجل أو فيسبوك اعمل "نسيت كلمة المرور" بنفس الإيميل.</string>
+    <string name="purchase_title">مش متاحة في التطبيق</string>
+    <string name="purchase_body">الصفحة دي مش متاحة في تطبيق أندرويد.</string>
+    <string name="ok">تمام</string>
+    <string name="choose_file">اختار ملف</string>
+</resources>
