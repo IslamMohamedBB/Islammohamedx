@@ -5,6 +5,7 @@
  "secondaryCategory": "PRODUCTIVITY",
  "copyright": "2026 CTRL Solutions",
  "contentRights": "USES_THIRD_PARTY_CONTENT",
+ "excludeTerritories": ["CHN"],
  "reviewEmail": "ctrlsolutions.eg@gmail.com",
  "locales": {
   "ar-SA": {

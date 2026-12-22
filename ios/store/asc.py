@@ -11,6 +11,7 @@ Runs the steps listed in ios/store/steps.txt, in order, one per line:
   review   App Review contact + notes
   shots    screenshots per language from ios/store/screenshots/<ar|en>/*.png (6.9" class, 1290x2796)
   attach   attach the newest VALID build to the version
+  territories  take listing.json excludeTerritories off sale, list availability statuses
   submit   send the version to App Review
 A manual run (workflow_dispatch) can pass its own list in the STEPS env var (comma separated); it then
 replaces steps.txt, so a status check never re-runs submit.
@@ -183,6 +184,41 @@ def step_meta():
                      "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
         note(f"META {loc}: {'ok' if r else 'failed'}")
     note("META version " + attrs.get("versionString", v["attributes"]["versionString"]))
+
+
+def step_territories():
+    """Take the territories in listing.json "excludeTerritories" off sale (China mainland: new apps there need
+    AI-content and security-assessment filings at submission); leave every other territory as it is."""
+    a = app()
+    if not a:
+        return
+    ex = set(CFG.get("excludeTerritories", []))
+    av = call("GET", f"/apps/{a['id']}/appAvailabilityV2")
+    if not av:
+        return
+    url = f"/v2/appAvailabilities/{av['data']['id']}/territoryAvailabilities?limit=200&include=territory"
+    total, on, statuses = 0, 0, {}
+    while url:
+        res = call("GET", url)
+        if not res:
+            return
+        for t in res["data"]:
+            terr = t["relationships"]["territory"]["data"]["id"]
+            at = t["attributes"]
+            total += 1
+            on += 1 if at.get("available") else 0
+            for s in at.get("contentStatuses") or []:
+                statuses.setdefault(s, []).append(terr)
+            if terr in ex and at.get("available"):
+                r = call("PATCH", f"/territoryAvailabilities/{t['id']}",
+                         {"data": {"type": "territoryAvailabilities", "id": t["id"], "attributes": {"available": False}}})
+                note(f"TERRITORY {terr} taken off sale: " + ("ok" if r else "failed"))
+            elif terr in ex:
+                note(f"TERRITORY {terr} already off sale")
+        url = (res.get("links") or {}).get("next")
+    note(f"TERRITORIES {total} listed, {on} were available")
+    for s, terrs in sorted(statuses.items()):
+        note(f"TERRITORY status {s}: {len(terrs)} ({','.join(sorted(terrs)[:40])})")
 
 
 def step_rights():
