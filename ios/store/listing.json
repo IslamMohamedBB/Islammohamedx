@@ -1,10 +1,33 @@
 {
-  "bundleId": "com.ctrlsolutions.app",
-  "bundleName": "CTRL Solutions",
-  "primaryCategory": "BUSINESS",
-  "secondaryCategory": "PRODUCTIVITY",
-  "copyright": "2026 CTRL Solutions",
-  "contentRights": "USES_THIRD_PARTY_CONTENT",
-  "reviewEmail": "ctrlsolutions.eg@gmail.com",
-  "locales": {}
+ "bundleId": "com.ctrlsolutions.app",
+ "bundleName": "CTRL Solutions",
+ "primaryCategory": "BUSINESS",
+ "secondaryCategory": "PRODUCTIVITY",
+ "copyright": "2026 CTRL Solutions",
+ "contentRights": "USES_THIRD_PARTY_CONTENT",
+ "reviewEmail": "ctrlsolutions.eg@gmail.com",
+ "locales": {
+  "ar-SA": {
+   "name": "CTRL Solutions",
+   "subtitle": "تسويق ومتاجر وتطبيقات في مصر",
+   "privacyUrl": "https://ctrlsolutions-eg.com/ar/app/privacy/",
+   "supportUrl": "https://ctrlsolutions-eg.com/ar/app/",
+   "marketingUrl": "https://ctrlsolutions-eg.com/ar/",
+   "descriptionFile": "description_ar.txt",
+   "shots": "ar",
+   "keywords": "تسويق,اعلانات,ميتا,فيسبوك,تيك توك,متجر,شوبيفاي,موقع,تطبيق,ميديا باير,سوشيال,حاسبة,دفع عند الاستلام",
+   "promotionalText": "كل شغلنا في مكان واحد: مواقع ومتاجر وتطبيقات وأنظمة وحملات، بأرقام حقيقية من Ads Manager. واحسب ربح الأوردر قبل ما تكبّر الميزانية."
+  },
+  "en-US": {
+   "name": "CTRL Solutions",
+   "subtitle": "Ads, stores and apps that sell",
+   "privacyUrl": "https://ctrlsolutions-eg.com/app/privacy/",
+   "supportUrl": "https://ctrlsolutions-eg.com/app/",
+   "marketingUrl": "https://ctrlsolutions-eg.com/",
+   "descriptionFile": "description_en.txt",
+   "shots": "en",
+   "keywords": "marketing agency,egypt,meta ads,tiktok ads,shopify,online store,website,app,media buyer,cod,roas",
+   "promotionalText": "All our work in one place: websites, stores, apps, systems and campaigns, with real numbers from Ads Manager. Plus a COD profit calculator for your next campaign."
+  }
+ }
 }
