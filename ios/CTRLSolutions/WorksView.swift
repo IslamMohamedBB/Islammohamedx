@@ -246,7 +246,9 @@ struct WorksView: View {
         if let f = defaults.string(forKey: "filter"), !appliedLaunchFilter {
             appliedLaunchFilter = true
             filter = f
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { proxy.scrollTo("filters", anchor: .top) }
+            if f != "all" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { proxy.scrollTo("filters", anchor: .top) }
+            }
         }
         guard let id = app.pendingDetail else { return }
         app.pendingDetail = nil
