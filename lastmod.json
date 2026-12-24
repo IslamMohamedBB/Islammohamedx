@@ -10,9 +10,9 @@
   "hash": "d944d1a62da0c8f5"
  },
  "ad-copy-examples": {
-  "date": "2026-12-18",
+  "date": "2026-12-24",
   "first": "2026-12-16",
-  "hash": "93eee44eaccb592f"
+  "hash": "c46d122a20a70d95"
  },
  "ad-sizes": {
   "date": "2026-12-17",
@@ -65,9 +65,9 @@
   "hash": "e047d6b376086589"
  },
  "pay-without-visa": {
-  "date": "2026-12-17",
+  "date": "2026-12-24",
   "first": "2026-12-15",
-  "hash": "ec87487dde8d98c5"
+  "hash": "500383f37e65aae5"
  },
  "price-on-private": {
   "date": "2026-12-17",
@@ -75,9 +75,9 @@
   "hash": "5cf504da21717554"
  },
  "prices": {
-  "date": "2026-12-18",
+  "date": "2026-12-24",
   "first": "2026-12-15",
-  "hash": "134c0b4b1d4296a4"
+  "hash": "377a851feb0eeee7"
  },
  "restaurant-marketing": {
   "date": "2026-12-17",
@@ -90,9 +90,9 @@
   "hash": "16ada14f91f98c2d"
  },
  "shop-marketing": {
-  "date": "2026-12-18",
+  "date": "2026-12-24",
   "first": "2026-12-18",
-  "hash": "9c20d1f4551d2142"
+  "hash": "ec8a8c024cf216c4"
  },
  "tiktok-ads": {
   "date": "2026-12-17",
@@ -125,8 +125,8 @@
   "hash": "f132f41ab140e395"
  },
  "youtube-ads": {
-  "date": "2026-12-16",
+  "date": "2026-12-24",
   "first": "2026-12-16",
-  "hash": "6c7026a464e1de64"
+  "hash": "286b4dc7bff4ce1b"
  }
 }
