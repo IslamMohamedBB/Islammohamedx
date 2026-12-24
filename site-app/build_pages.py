@@ -5,7 +5,10 @@ import json, os, re, sys
 SITE = sys.argv[1]
 BASE = "https://ctrlsolutions-eg.com"
 WA = "islammohamedx"
-DATE_EN, DATE_AR = "22 December 2026", "22 ديسمبر 2026"
+DATE_EN, DATE_AR = "22 December 2026", "22 ديسمبر 2026"            # privacy pages
+APP_DATE_EN, APP_DATE_AR = "24 December 2026", "24 ديسمبر 2026"    # support pages (App Store link added)
+APP_ID = "6850758513"
+APP_STORE = f"https://apps.apple.com/app/id{APP_ID}"
 WA_ICON = ('<svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6Zm5.4 13.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.3Z"></path></svg>')
 
 PAGES = {
@@ -17,7 +20,8 @@ PAGES = {
             "body": """<h2>What's inside</h2>
 <ul><li><b>Our work:</b> websites and online stores, iPhone and Android apps, systems and our own products, with screenshots and links.</li><li><b>Results:</b> the numbers from Meta Ads Manager and Business Suite, case studies and full-size screenshots.</li><li><b>COD profit calculator:</b> your real profit for every 100 orders after confirmation, delivery and returns.</li><li><b>Start a project:</b> pick what you need and your message opens ready in WhatsApp.</li></ul>
 <h2>Download</h2>
-<p>Coming soon to the App Store for iPhone.</p>
+<p>Free on the App Store for iPhone.</p>
+<p><a class="btn" data-ev="click_outbound" data-label="app-store" href="https://apps.apple.com/app/id6850758513" rel="noopener" target="_blank">Download on the App Store</a></p>
 <h2>Support</h2>
 <p>A question about the app, or something not working? Message us on WhatsApp or email <a href="mailto:ctrlsolutions.eg@gmail.com">ctrlsolutions.eg@gmail.com</a> and we'll reply.</p>
 <p>The app collects no personal data. Read the <a href="/app/privacy/">privacy policy</a>.</p>""",
@@ -31,7 +35,8 @@ PAGES = {
             "body": """<h2>فيه إيه؟</h2>
 <ul><li><b>شغلنا:</b> مواقع ومتاجر، تطبيقات آيفون وأندرويد، أنظمة، ومنتجاتنا، بالصور واللينكات.</li><li><b>النتايج:</b> الأرقام من Meta Ads Manager وBusiness Suite، وقصص نجاح، وسكرين شوتس بالحجم الكامل.</li><li><b>حاسبة ربح الأوردر:</b> مكسبك الحقيقي لكل ١٠٠ أوردر بعد التأكيد والتسليم والمرتجع.</li><li><b>ابدأ مشروعك:</b> اختار اللي محتاجه والرسالة هتفتح جاهزة على واتساب.</li></ul>
 <h2>التحميل</h2>
-<p>قريبًا على App Store للآيفون.</p>
+<p>مجاني على App Store للآيفون.</p>
+<p><a class="btn" data-ev="click_outbound" data-label="app-store" href="https://apps.apple.com/app/id6850758513" rel="noopener" target="_blank">حمّله من App Store</a></p>
 <h2>الدعم</h2>
 <p>عندك سؤال عن الأبلكيشن أو فيه حاجة مش شغالة؟ كلمنا على واتساب أو ابعت إيميل على <a href="mailto:ctrlsolutions.eg@gmail.com">ctrlsolutions.eg@gmail.com</a> وهنرد عليك.</p>
 <p>الأبلكيشن مش بيجمع أي بيانات شخصية. اقرا <a href="/ar/app/privacy/">سياسة الخصوصية</a>.</p>""",
@@ -105,10 +110,19 @@ def build(kind, lang):
         h = h.replace('href="/ar/copyright/"', f'href="{PAGES[kind]["ar"]["path"]}"')
     else:
         h = h.replace('href="/copyright/" hreflang="en"', f'href="{PAGES[kind]["en"]["path"]}" hreflang="en"')
+    ld = {"@type": "WebPage", "name": page["title"], "url": en_url if lang == "en" else ar_url, "inLanguage": lang,
+          "publisher": {"@id": BASE + "/#organization"}}
+    if kind == "app":
+        # Smart App Banner for iPhone visitors of the support page only, plus the app itself as structured data
+        h = re.sub(r'(<meta name="description"[^>]*>)', lambda m: m.group(1) + f'\n<meta name="apple-itunes-app" content="app-id={APP_ID}">', h, count=1)
+        ld = {"@graph": [ld, {"@type": "MobileApplication", "name": "CTRL Solutions", "operatingSystem": "iOS",
+              "applicationCategory": "BusinessApplication", "inLanguage": ["ar", "en"], "url": APP_STORE, "downloadUrl": APP_STORE,
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": BASE + "/#organization"}}]}
+    ld = {"@context": "https://schema.org", **ld}
     h = re.sub(r'<script type="application/ld\+json">.*?</script>',
-               '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": page["title"],
-               "url": en_url if lang == "en" else ar_url, "inLanguage": lang, "publisher": {"@id": BASE + "/#organization"}}, ensure_ascii=False) + '</script>', h, flags=re.S)
-    date = f'{"Last updated" if lang == "en" else "آخر تحديث"}: {DATE_EN if lang == "en" else DATE_AR}'
+               lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', h, count=1, flags=re.S)
+    d_en, d_ar = (APP_DATE_EN, APP_DATE_AR) if kind == "app" else (DATE_EN, DATE_AR)
+    date = f'{"Last updated" if lang == "en" else "آخر تحديث"}: {d_en if lang == "en" else d_ar}'
     main = f'''<main id="main">
 <section aria-labelledby="legal-title" class="sec legal">
 <div class="wrap legal-wrap">
