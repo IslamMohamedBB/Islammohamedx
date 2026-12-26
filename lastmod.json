@@ -50,9 +50,9 @@
   "hash": "137b60afe2c9b3b4"
  },
  "messages-ads": {
-  "date": "2026-12-17",
+  "date": "2026-12-26",
   "first": "2026-12-15",
-  "hash": "44450c577f5abced"
+  "hash": "5ec1c82e264c7589"
  },
  "packages": {
   "date": "2026-12-17",
@@ -60,14 +60,14 @@
   "hash": "1e54414344816d06"
  },
  "page-promotion": {
-  "date": "2026-12-16",
+  "date": "2026-12-26",
   "first": "2026-12-15",
-  "hash": "e047d6b376086589"
+  "hash": "4d694292e3b2b62c"
  },
  "pay-without-visa": {
-  "date": "2026-12-24",
+  "date": "2026-12-26",
   "first": "2026-12-15",
-  "hash": "500383f37e65aae5"
+  "hash": "00f726e5d68396cb"
  },
  "price-on-private": {
   "date": "2026-12-17",
