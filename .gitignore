@@ -1,2 +1,7 @@
 dist/
 __pycache__/
+videos/*/scene_*.mp4
+videos/*/*.tmp.mp4
+videos/*/joined*.mp4
+videos/*/final.mp4
+videos/*/list.txt
