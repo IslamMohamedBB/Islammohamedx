@@ -78,8 +78,13 @@ for p,x in sorted(pages.items()):
         if x.can!=want: errs.append(f"{p}: canonical {x.can}")
         if x.meta.get("robots","").startswith("noindex"): errs.append(f"{p}: noindex")
     txt=" ".join(x.text)
-    for bad in ("فوري ","فوري.","فوري،","أرخص شركة","أفضل شركة","رقم 1","رقم واحد","مضمونة 100"):
+    # Fawry (decided 2026-12-27 on Islam's delegation): only as Meta's / TikTok's own payment method for people who pay
+    # the platform themselves, on these pages. CTRL itself takes Vodafone Cash, InstaPay or bank transfer, never Fawry.
+    FAWRY_OK = ("pay-without-visa/index.html", "tiktok-ads/index.html", "tiktok-promote/index.html", "page-promotion/index.html")
+    bads = ("أرخص شركة","أفضل شركة","رقم 1","رقم واحد","مضمونة 100") + (() if p in FAWRY_OK else ("فوري ","فوري.","فوري،"))
+    for bad in bads:
         if re.search(re.escape(bad)+(r"(?!\d)" if bad[-1].isdigit() else ""),txt): warn.append(f"{p}: contains '{bad.strip()}'")
+    if p in FAWRY_OK and re.search(r"(تحوّل|حوّل)[^.]{0,40}(لينا|لنا)[^.]{0,40}فوري", txt): warn.append(f"{p}: Fawry next to paying us")
 sm=open(os.path.join(D,"sitemap.xml"),encoding="utf-8").read()
 locs=re.findall(r"<loc>(.*?)</loc>",sm)
 for p in pages:
